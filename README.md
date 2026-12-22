@@ -58,6 +58,6 @@ The argument in §6 uses $\lambda=2^{2^{\aleph_1}}$ and the initial ordinal of s
 
 ## Authorship and sources
 
-Juan Rusakiewicz, December 2026. Claude Opus 5.6 produced the initial forcing proof and formal development. OpenAI Codex (GPT-6) checked and revised the proof, developed the set-sized bookkeeping argument and its formalization, and prepared this exposition. This is AI-assisted research awaiting external mathematical review.
+Juan Rusakiewicz Serna, December 2026. Claude Opus 5.6 produced the initial forcing proof and formal development. OpenAI Codex (GPT-6) checked and revised the proof, developed the set-sized bookkeeping argument and its formalization, and prepared this exposition. This is AI-assisted research awaiting external mathematical review.
 
 See [NOTICE](NOTICE) for the upstream projects, the scope of the adaptations and the third-party terms. Use [CITATION.cff](CITATION.cff) and identify the revision when citing the draft.

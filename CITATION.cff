@@ -3,7 +3,7 @@ message: "Please cite this research draft by the revision you use."
 title: "A set forcing for the failure of simultaneous chromatic number at aleph one"
 abstract: "A countably closed forcing adds an uncountably chromatic graph on omega one for which every binary edge colouring has a countable homogeneous partition. The negative direction is formalized in Lean. Combined with Hajnal and Komjáth, this gives a relative independence argument for Erdős problem 1176. Prepared with AI assistance."
 authors:
-  - family-names: Rusakiewicz
+  - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
 date-released: "2026-12-22"
