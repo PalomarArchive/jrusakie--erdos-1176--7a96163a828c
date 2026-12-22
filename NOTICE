@@ -1,0 +1,25 @@
+The files under lean/OAI/ are unchanged copies from https://github.com/openai/math,
+directory lean/, commit d8a83e95f2784780115951f4e26343f0de305676,
+Apache License 2.0 (see LICENSE).
+
+The files lean/Erdos1176/Proof/Names.lean, Choice.lean and Basics.lean are adapted
+from https://github.com/fireflySentinel-experiments/open-coloring-axiom
+(commit 2e48a94), files lean/OCA/Final/System.lean, Toolkit.lean, Choice.lean
+and Basics.lean, Apache License 2.0. The adaptations generalize the forcing
+poset and universes, omit unused material and adjust imports.
+
+The copied statement and chromatic cardinal in lean/Erdos1176/Statement.lean
+and the two text snapshots in checks/upstream/ are from
+https://github.com/google-deepmind/formal-conjectures
+at e67fd72ee1f47cc0f1056536be90f642ba124d55.
+Copyright 2025, 2026 The Formal Conjectures Authors. Apache License 2.0.
+The local statement defines a proposition for comparison. Project imports,
+namespaces and supporting lemmas are local.
+
+An earlier draft used a larger universe for the order of conditions. Stage.lean, Capacity.lean and the new
+bookkeeping proof in Coord.lean implement a same-universe set of stages.
+NotQ.lean and the final statements were adjusted to this construction.
+The original solution and subsequent work involved AI assistance, as
+specified in the accompanying manuscript.
+
+The included Apache licence accompanies the third-party works above.

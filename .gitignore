@@ -1,0 +1,16 @@
+.DS_Store
+lean/.lake/
+__pycache__/
+*.aux
+*.out
+*.log
+*.olean
+*.olean.*
+*.ilean
+*.private
+*.bundle
+.env
+.env.*
+submission/
+notes/
+scratch/

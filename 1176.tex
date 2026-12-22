@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{1176}
+\newcommand{\runningtitle}{Simultaneous chromatic number}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\col}{\mathcal C}
+\newcommand{\cof}{\operatorname{cf}}
+\newcommand{\force}{\Vdash}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\on}{\mathbf 1}
+\newcommand{\lad}{\operatorname{lad}}
+\hypersetup{pdftitle={A set forcing for the failure of simultaneous chromatic number at aleph one},pdfauthor={Juan Rusakiewicz}}
+\begin{document}
+\topmatter{A set forcing for the failure of simultaneous\\[3pt] chromatic number at \(\aleph_1\)}{%
+We give a countably closed set forcing that adds a graph on \(\omega_1\) of chromatic
+number \(\aleph_1\) for which every binary edge colouring admits a countable partition of
+the vertices into homogeneous sets. A reflection property at one ladder is preserved
+through the construction. A bound on the number of compatibility classes gives
+bookkeeping in ZFC, with no cardinal arithmetic assumption. This removes the Woodin
+cardinal hypothesis in the negative consistency implication announced by Howe,
+Huffman, Kohlmeyer and Kruer. Together with a theorem of Hajnal and Komj\'ath it gives
+relative independence for Erd\H os problem 1176. We give exact statements of the Lean
+checks and their metatheoretic scope.}
+
+\section{The question and the result}
+Write \(Q\) for the assertion that every graph \(G=(V,E)\) of chromatic number
+\(\aleph_1\) admits a map \(c:E\to\omega_1\) satisfying
+\[
+  \forall f:V\to\omega\quad \exists n<\omega\quad\forall\xi<\omega_1\quad
+  \exists\{x,y\}\in E\quad f(x)=f(y)=n,\quad c(\{x,y\})=\xi .
+\]
+Here \(V\) is arbitrary. In particular the single class \(n\) must work for all
+\(\xi\). The problem is attributed to Erd\H os, Galvin and Hajnal \cite{FC}.
+
+\begin{thm}\label{main}
+In ZFC there is a countably closed forcing \(\PP\) of size at most
+\(2^{2^{2^{\aleph_1}}}\) forcing the existence of a graph on \(\omega_1\) of
+chromatic number \(\aleph_1\) such that every map \(E\to 2\) has a countable
+partition of the vertex set into classes on each of which the induced edges are
+monochromatic. Edgeless classes are allowed.
+\end{thm}
+\begin{cor}\label{ind}
+\(\Con(\ZFC)\) implies both \(\Con(\ZFC+Q)\) and \(\Con(\ZFC+\neg Q)\).
+\end{cor}
+\begin{proof}
+For the negative direction, mark just the edges of colour \(0\) in any putative
+witness \(c\). Each class from Theorem~\ref{main} misses either \(0\) or \(1\).
+Apply the set forcing theorem. For the positive direction use Theorem~1 of
+Hajnal and Komj\'ath \cite{HK} with \(\kappa=\aleph_0\).
+Its hypothesis \(\kappa^{<\kappa}=\kappa\) is automatic, and its conclusion
+applies to arbitrary vertex sets.
+\end{proof}
+Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} previously announced the negative
+implication from the consistency of a Woodin cardinal, with the same binary
+homogeneity property. Our argument uses a different forcing and does not use
+that implication. The distinction between a consistency result and a ZFC
+counterexample matters here. In the Cohen extension of \cite{HK}, \(Q\) holds.
+
+\section{Conditions and restrictions}\label{cond}
+All the construction through Section~\ref{conclude} is in ZFC.
+Put \(W=\omega_1\), \(\lambda=2^{2^{\aleph_1}}\) and let \(K\) be the initial
+ordinal of cardinality \(2^\lambda\). Write \(\col=2\times\omega\).
+A precondition \(p\) consists of the following countable data.
+\begin{enumerate}[label=(\roman*)]
+\item A height \(h_p\in W\) and sets \(L^p_v\subseteq v\) for \(v\le h_p\)
+such that \(L^p_v\cap(e+1)\) is finite for every \(e<v\).
+\item A support \(S_p\subseteq K\) of size at most \(\aleph_0\) and, for
+each \(a\in S_p\), a column \(f^p_a:h_p+1\to\col\).
+\end{enumerate}
+Let \(q\le p\) mean \(h_q\ge h_p\), agreement of the ladders through \(h_p\),
+\(S_q\supseteq S_p\), and agreement of all old columns through \(h_p\).
+For \(b\le K\) write \(p\res b\) for the precondition with support \(S_p\cap b\)
+and the same height, ladders and retained columns. Use empty ladders and default
+values outside the displayed domains when convenient.
+
+Fix any family of predicates \(N_a(r,u,v)\) for \(a<K\), preconditions \(r\)
+and \(u,v\in W\). Section~\ref{book} will specify one choice. Given a poset of
+conditions \(P\), a predicate \(R\) on it and \(x\in P\), write
+\[
+\begin{aligned}
+ x\force_P[R=0]&\iff\text{no }y\in P,\ y\le x,\text{ satisfies }R,\\
+ x\force_P[R=1]&\iff\text{for every }y\le x\text{ in }P
+                 \text{ some }z\le y\text{ in }P\text{ satisfies }R .
+\end{aligned}
+\]
+Both tests persist under strengthening. They are incompatible, and a condition
+can always be strengthened to pass one of them.
+
+Define \(\PP_b\) for \(b\le K\) by recursion. Its elements have support
+contained in \(b\). At every \(a\in S_p\), require \(p\res a\in\PP_a\)
+and the following legality test for all \(v\le h_p\), \(u\in L^p_v\).
+\begin{equation}\label{legal}
+  f^p_a(u)=f^p_a(v)=(i,m)
+  \quad\Longrightarrow\quad
+  p\res a\force_{\PP_a}[N_a(\,\cdot\,,u,v)=i].
+\end{equation}
+Set \(\PP=\PP_K\). Restriction to \(b\le c\) takes \(\PP_c\) to \(\PP_b\),
+preserves the ordering, and \(\PP_b\subseteq\PP_c\).
+These facts follow directly from the equality of iterated restrictions.
+The weakest condition has height zero and empty support.
+
+\begin{lem}[Filling columns]\label{fill}
+If \(p\in\PP_c\), \(b\le c\), and \(q\in\PP_b\) extends \(p\res b\), there
+is \(t\in\PP_c\) extending \(p\) with \(t\res b=q\), \(h_t=h_q\).
+For each \(a\in S_p\setminus b\) we may prescribe one colour \(z_a\in\col\)
+to be avoided by that column on \((h_p,h_q]\).
+\end{lem}
+\begin{proof}
+Keep \(q\) and restore the old columns at and above \(b\) through \(h_p\).
+On the remaining interval, give column \(a\) first bit opposite to that of
+\(z_a\). Choose its second entries injectively on the interval. At \(v\)
+exclude also the second entries at the finitely many old points
+of \(L^q_v\cap(h_p+1)\). This can be done in an enumeration by natural
+numbers, since only finitely many previous choices have to be avoided.
+No new edge with equal entries has been created in a restored column.
+The old tests persist since the restrictions extend the old ones.
+Formally, verify legality by induction in the support order.
+The same construction fills any newly prescribed columns above a cutoff
+\(e\le h_q\) provided their tests through \(e\) hold.
+\end{proof}
+
+Heights can be raised past any prescribed countable ordinal by adding empty
+ladders and filling the columns. For \(a<b\) a missing coordinate \(a\) can be
+added to \(p\in\PP_b\). First add it over \(p\res a\) in \(\PP_{a+1}\) with
+arbitrary value at zero, using the filling rule thereafter. Then apply
+Lemma~\ref{fill} to restore the tail above \(a\).
+
+\begin{lem}[Fusion]\label{fusion}
+Suppose \(b_n\le b\) are nondecreasing and \(q_n\in\PP_{b_n}\) satisfy
+\(q_{n+1}\res b_n\le q_n\) with strictly increasing heights.
+There is \(q_*\in\PP_b\) with \(q_*\res b_n\le q_n\) for every \(n\).
+Every \(\PP_b\) is countably closed.
+\end{lem}
+\begin{proof}
+Take the union of the supports, ladders and columns, and at
+\(d_*=\sup_n h_{q_n}\) put an empty ladder and arbitrary column entries.
+Every test below \(d_*\) occurs at some finite step. The new restrictions
+extend the relevant old restrictions, so the tests hold by induction on the
+coordinate. There is no test at the new height. If heights in a decreasing
+sequence eventually stabilize, take the direct union at their final height.
+This also proves the closure assertion. In particular countably many dense
+downward closed requirements below a condition can be met simultaneously.
+\end{proof}
+
+
+\section{Reflection at one ladder}\label{reflect}
+We prove the part of the argument that keeps the chromatic number
+uncountable. This part is uniform in the predicates \(N_a\).
+
+Take a large regular \(\Theta\) and a countable elementary substructure
+\(M\prec H_\Theta\) containing all the fixed parameters, including the
+system of posets and the predicates. Extra parameters such as a starting
+condition will be specified when needed. Take \(\Theta\) large enough for
+the sets of relations below. Write \(d=M\cap\omega_1\), a countable limit
+ordinal. Every countable set belonging to \(M\) is contained in \(M\).
+In particular, for \(p\in M\) its support is contained in \(M\) and
+\(h_p<d\). Every finite set of ordinals below \(d\) belongs to \(M\).
+
+For \(b\in M\cap(K+1)\) call \(q\in\PP_b\) \emph{good at \(b\)} if \(h_q\ge d\)
+and for every relation \(A\subseteq\mathrm{Pre}\times W\) belonging to \(M\),
+\begin{equation}\label{good}
+\begin{split}
+ (\exists r\in\PP_b)\ (r\le q\ \land\ A(r,d))\quad\Longrightarrow\quad
+ &(\exists u\in L^q_d)(\exists s\in M\cap\PP_b)\\[-2pt]
+ &\hspace{8mm}(q\le s\ \land\ A(s,u)).
+\end{split}
+\end{equation}
+The relation \(A\) need not be hereditary. The direction \(q\le s\) on
+the right is important.
+
+\begin{lem}\label{generic}
+Goodness is preserved by strengthening at the same level. If \(q\) is
+good, \(D\in M\) is a set of conditions and some extension of \(q\) is
+in \(D\), then \(q\le s\) for some \(s\in M\cap D\cap\PP_b\).
+Consequently if \(q\) is compatible with \(x\in M\cap\PP_b\), then
+\(q\le x\).
+\end{lem}
+\begin{proof}
+The ladder at \(d\) is already fixed. Apply \eqref{good} to
+\(A(r,v)\iff r\in D\). For the last assertion take
+\(D=\{s\in\PP_b:s\le x\}\).
+\end{proof}
+
+\begin{lem}[Level zero]\label{zero}
+For \(p\in M\cap\PP_0\) some \(q\le p\) is good at zero.
+\end{lem}
+\begin{proof}
+Enumerate the relations in \(M\) as \(A_n\), and fix \(e_n<d\) increasing
+cofinally in \(d\). Construct decreasing \(p_n\in M\cap\PP_0\) starting
+from \(p\). If some \(r\le p_n\) satisfies \(A_n(r,d)\), then by
+elementarity we can find \(s_n\le p_n\) in \(M\) and \(u_n<d\) above
+\(e_n\) and all previously chosen points with \(A_n(s_n,u_n)\).
+Indeed \(d\) and \(r\) witness the relevant existential formula in
+\(H_\Theta\). In this case extend \(s_n\), and otherwise extend \(p_n\),
+inside \(M\) to \(p_{n+1}\) of height above \(e_n\) and \(h_{p_n}\).
+Take the union and give the new top \(d\) the ladder of the selected
+\(u_n\). Its bounded initial segments are finite. There are no column
+tests at this level. If an extension realizes \(A_n\) at \(d\), the
+selection was made at step \(n\), as required.
+\end{proof}
+
+\section{The successor step}\label{succ}
+\begin{lem}\label{successor}
+Let \(a\in M\cap K\), \(p\in M\cap\PP_{a+1}\) and \(q\) be good at \(a\)
+with \(q\le p\res a\). Some \(t\in\PP_{a+1}\) is good at \(a+1\),
+extends \(p\), and has \(t\res a\le q\).
+\end{lem}
+\begin{proof}
+We first choose the value at \(d\) of the new column. Then we arrange
+all the requirements for reflection without violating the tests at \(d\).
+
+\paragraph{Choosing a bit.}
+Put \(L=L^q_d\). Strengthen \(q\) to \(q_1\) deciding all the tests
+\(N_a(\,\cdot\,,u,d)\) for \(u\in L\), by Lemma~\ref{fusion}. Write
+\(c(u)\) for the answers. There are \(q_2\le q_1\) and \(i<2\) such that,
+for all relations \(A\in M\) and all \(r\le q_2\) in \(\PP_a\),
+\begin{equation}\label{bit}
+ A(r,d)\ \Longrightarrow\
+ \exists u\in L\ \exists s\in M\cap\PP_a\
+  [c(u)=i,\ r\le s,\ A(s,u)] .
+\end{equation}
+Otherwise choose \(r_0\le q_1\) and \(A_0\in M\) witnessing failure
+for \(i=0\), then \(r_1\le r_0\) and \(A_1\in M\) witnessing failure
+for \(i=1\). The relation
+\[
+  B(r,v)\iff r\in\PP_a\ \land\
+  \bigwedge_{j=0,1}\exists s_j\in\PP_a\
+           (r\le s_j\ \land\ A_j(s_j,v))
+\]
+belongs to \(M\) and holds at \((r_1,d)\). Goodness of \(q_1\) supplies
+\(u\in L\) and \(w\in M\cap\PP_a\) with \(q_1\le w\) and \(B(w,u)\).
+Take the two witnesses \(s_j\) in \(M\) by elementarity. For
+\(j=c(u)\) we have \(r_j\le q_1\le w\le s_j\), a contradiction.
+
+Write \(B_-=\{u\in L:c(u)\ne i\}\). By adding the column over its own
+restriction if necessary we may take \(a\in S_p\) without changing \(p\res a\),
+working inside \(M\). Choose \(z=(i,m)\) different from all values of
+\(f^p_a\) on \(B_-\cap(h_p+1)\), a finite set. Every choice of \(z\)
+belongs to \(M\). We will assign \(z\) to \(d\).
+
+\paragraph{Raising heights inside \(M\).}
+Suppose \(g\le q_2\) in \(\PP_a\), \(x\in M\cap\PP_{a+1}\), \(a\in S_x\)
+and \(g\le x\res a\). For every \(e<d\) we can extend \(x\) in \(M\)
+to \(x'\) of height at least \(e\), with \(g\le x'\res a\), using no
+\(z\) at new points in column \(a\). Indeed, apply Lemma~\ref{generic}
+to the conditions extending \(x\res a\) of height at least \(e\), and then
+apply Lemma~\ref{fill} inside \(M\) to the resulting condition.
+
+\paragraph{A finite avoidance test.}
+Say that \(t\) avoids \(z\) on \(F\) if \(f^t_a(w)\ne z\) for every
+\(w\in F\) with \(w\le h_t\). Given \(x\) as above and \(A\in M\), let
+\(H(r,v)\) mean \(r\in\PP_a\) and the following statement.
+For every finite \(F\subseteq W\) above \(h_x\) with \(v\notin F\)
+and every \(r'\le r\) in \(\PP_a\), there is \(t\in\PP_{a+1}\) such that
+\begin{equation}\label{hit}
+ t\le x,\qquad t\res a\le r',\qquad
+ t\text{ avoids }z\text{ on }F,\qquad A(t,v).
+\end{equation}
+This relation is in \(M\). The set \(B_-\) itself is not used as a parameter.
+
+We need a closure observation. If \(H(s,u)\) holds, densely below \(s\)
+there are \(y\in\PP_a\) such that for every finite
+\(F\subseteq(h_x,h_y]\) with \(u\notin F\) there is \(t\le x\) in
+\(\PP_{a+1}\) with
+\begin{equation}\label{closed}
+ y\le t\res a,\qquad t\text{ avoids }z\text{ on }F,\qquad A(t,u).
+\end{equation}
+To see this, start below \(s\) and form a decreasing sequence \(y_j\)
+of strictly increasing heights. At each step meet, simultaneously, the
+countably many requirements indexed by the eligible finite subsets
+of \((h_x,h_{y_j}]\). For each \(F\) the existence of a witness with
+\(y_{j+1}\le t\res a\) is a downward closed dense requirement, by
+\eqref{hit} applied to the current condition and then taking \(t\res a\).
+Use Lemma~\ref{fusion} to meet them and raise the height. Fuse to height
+\(h_y=\sup_j h_{y_j}\). For a finite \(F\) at the limit, use a stage
+containing \(F\setminus\{h_y\}\) within its height. The resulting witness
+has \(h_t\le h_{y_{j+1}}<h_y\), so omitting the new endpoint causes no
+problem for avoidance. This proves \eqref{closed}.
+
+\paragraph{Construction for all relations.}
+Enumerate \(A_n\) and \(e_n\) as at level zero. Build decreasing sequences
+\(g_n\in\PP_a\) and \(x_n\in M\cap\PP_{a+1}\), starting with \(q_2,p\).
+Maintain \(g_n\le x_n\res a\) and avoidance of \(z\) by \(x_n\) on
+\(B_-\) within its height. Make the heights of the \(g_n\) strictly
+increasing, and impose \(h_{x_{n+1}}\ge e_n\). Fix \(n\), and write
+\(x=x_n,\ g=g_n,\ A=A_n\).
+
+\emph{Case 1.} Some \(r\le g\) satisfies \(H(r,d)\). By \eqref{bit}
+choose \(u\in L\setminus B_-\) and \(s\in M\cap\PP_a\) with \(r\le s\)
+and \(H(s,u)\). Apply the closure observation and Lemma~\ref{generic}
+to the good condition \(r\). The set of conditions below \(s\)
+having the closure property is in \(M\), since \(u<d\).
+We obtain \(y\in M\cap\PP_a\) with \(r\le y\le s\) satisfying
+\eqref{closed}. Take
+\(F=B_-\cap(h_x,h_y]\). This set is finite and belongs to \(M\)
+since \(h_y<d\). Also \(u\notin F\). Choose the witness \(t\) of
+\eqref{closed} in \(M\). As \(h_t\le h_y\), it avoids \(z\) on all of
+\(B_-\) within its height. Raise \(t\) inside \(M\) along \(r\) as above
+to obtain \(x_{n+1}\), and raise \(r\) to \(g_{n+1}\). Record the witness
+\(t\ge x_{n+1}\) and \(A(t,u)\).
+
+\emph{Case 2.} Otherwise \(H(g,d)\) fails. Choose a finite \(F\) above
+\(h_x\) omitting \(d\), and \(r'\le g\) such that no \(t\) satisfies
+\eqref{hit} for \(v=d\). Raise \(r'\) to \(g_{n+1}\) above \(h_g\) and all
+of \(F\). Raise \(x\) inside \(M\) along \(g_{n+1}\) to \(x_{n+1}\) past
+\(F\cap d\) and at least to \(e_n\), avoiding \(z\) throughout the new
+interval. The part of \(F\) above \(d\) will be handled in the last filling.
+
+\paragraph{Finishing the successor.}
+Fuse the \(g_n\) to \(g_*\). Over this condition put column \(a\)
+equal to the union of the \(x_n\) columns below \(d\), with value \(z\)
+at \(d\). Every test below \(d\) already held in some \(x_n\).
+If \(u\in L\) has value \(z\), then \(u\notin B_-\), so the test at
+\((u,d)\) holds by the choice of \(q_1\) and \(i\). Fill above \(d\)
+avoiding \(z\) by Lemma~\ref{fill}. The result \(t_*\) extends every
+\(x_n\), and \(t_*\res a=g_*\).
+For \(A_n\), Case 1 gave a witness as in \eqref{good}. In Case 2 any
+extension of \(t_*\) avoids \(z\) on the recorded \(F\), below \(d\)
+by \(x_{n+1}\), above \(d\) by the final filling. Its restriction to
+\(a\) extends \(r'\), so it cannot satisfy \(A_n\) at \(d\).
+This gives goodness of \(t_*\) at \(a+1\).
+\end{proof}
+
+
+\section{Limits and chromatic number}\label{limits}
+\begin{lem}\label{extend}
+Let \(a\le b\) be in \(M\cap(K+1)\), \(p\in M\cap\PP_b\) and \(q\)
+be good at \(a\) with \(q\le p\res a\). Some \(t\in\PP_b\) is good at
+\(b\), extends \(p\), and satisfies \(t\res a\le q\).
+\end{lem}
+\begin{proof}
+Induct on \(b\). Equality is immediate, and at a successor apply the
+induction hypothesis to the restriction to the predecessor and use
+Lemma~\ref{successor}. Suppose \(b\) is a limit and \(a<b\).
+Take \(a=a_0<a_1<\cdots\) in \(M\cap b\) cofinal in \(M\cap b\).
+This only requires cofinality in the countable trace on \(M\).
+
+Enumerate the relations as before. Start with \(p_0=p,\ q_0=q\).
+Maintain decreasing \(p_n\in M\cap\PP_b\), good \(q_n\) at \(a_n\)
+and \(q_n\le p_n\res a_n\). For \(A_n\) use the relation in \(M\)
+\[
+ R_n(r,v)\iff r\in\PP_{a_n}\ \land\
+  \exists s\in\PP_b\ (s\le p_n,\ r\le s\res a_n,\ A_n(s,v)).
+\]
+If some \(r\le q_n\) satisfies \(R_n(r,d)\), use goodness of \(q_n\)
+to find \(u\in L^{q_n}_d\) and \(w\in M\cap\PP_{a_n}\) with \(q_n\le w\)
+and \(R_n(w,u)\). Take a witness \(s\) in \(M\), and put \(p_{n+1}=s\).
+Otherwise take \(p_{n+1}=p_n\). In either case
+\(q_n\le p_{n+1}\res a_n\).
+Apply induction up to \(a_{n+1}\) to \(p_{n+1}\res a_{n+1}\) and \(q_n\).
+Strengthen the resulting good \(q_{n+1}\) to increase the height.
+
+Fuse the \(q_n\) to \(q_*\in\PP_b\). It extends all \(p_n\), since each
+coordinate of \(S_{p_n}\) belongs to \(M\cap b\) and is eventually
+below \(a_j\), and the height and ladder requirements also persist.
+If some \(s\le q_*\) satisfies \(A_n(s,d)\), then \(s\res a_n\)
+witnessed the positive alternative for \(R_n\). Its chosen \(p_{n+1}\)
+and \(u\) witness goodness at \(b\), since the ladder at \(d\) is fixed.
+\end{proof}
+
+Define the generic graph \(G\) on \(W\) by putting in an edge \(\{u,v\}\)
+for \(u<v\) exactly when \(u\) is on the generic ladder \(L_v\), the
+unique ladder fixed by any generic condition reaching height \(v\).
+
+\begin{prop}\label{chromatic}
+For every choice of the predicates the forcing \(\PP\) preserves
+\(\omega_1\) and forces \(\chi(G)=\aleph_1\).
+\end{prop}
+\begin{proof}
+Countable closure preserves \(\omega_1\) by deciding an alleged countable
+enumeration one term at a time and taking a lower bound. The graph has
+at most \(\aleph_1\) vertices. Suppose \(p\) forces that \(\dot f:W\to\omega\)
+is proper. Take \(M\) containing \(p\) and the relations
+\(A_n(r,v)\) saying that \(r\in\PP\), \(r\le p\) and
+\(r\force\dot f(v)=n\). Lemmas~\ref{zero} and \ref{extend} give a good
+\(q\le p\) at \(K\). Some \(r\le q\) decides \(\dot f(d)=n\).
+By \eqref{good} there are \(u\in L^q_d\) and \(s\ge q\) satisfying
+\(A_n(s,u)\). Now \(r\) forces equal values on the edge \(\{u,d\}\),
+a contradiction.
+\end{proof}
+
+\section{A set of stages suffices}\label{book}
+The apparent circularity is that the tests \(N_a\) should take care of
+all colourings in the final model, while the tests are needed to define
+the forcing itself. We schedule tables of \emph{preconditions}. A uniform
+compatibility estimate allows us to select a suitable table after the
+forcing has been defined.
+
+\begin{lem}\label{link}
+There is a map \(k:\mathrm{Pre}\to I\), \(\abs I\le\lambda\),
+independent of the predicates \(N_a\), such that any two conditions in
+\(\PP\) with the same image have a common extension. Moreover \(k(p)\)
+and \(S_p\) determine \(p\).
+\end{lem}
+\begin{proof}
+Fix \(T=\mathcal P(\mathcal P(W))\), of size \(\lambda\), and an injection
+\(j:K\to\mathcal P(T)\). For each \(p\) choose a sequence \(t_p:\omega\to T\)
+such that
+\[
+             m_p(a)=\{n:t_p(n)\in j(a)\}
+\]
+is injective on \(S_p\). One test in the symmetric difference suffices
+for each pair of distinct elements of this countable support. Pad with
+an arbitrary test if necessary. Take
+\[
+ k(p)=\bigl(h_p,L^p,t_p,\{(m_p(a),f^p_a):a\in S_p\}\bigr).
+\]
+Here columns and ladders are extended by defaults as described above.
+The number of possible ladder systems is at most \(2^{\aleph_1}\), the
+number of test sequences is at most \(\lambda^{\aleph_0}=\lambda\),
+and the last entry belongs to the power set of a set of size at most
+\(2^{\aleph_1}\). Thus \(\abs I\le\lambda\). Knowing the support recovers
+every column.
+
+Equal keys give equal heights and ladders and agree on every common
+column, since the masks distinguish the stages within either support.
+Combine the columns on the union of the supports. At any coordinate
+the tests come from one of the conditions, and the restriction of the
+union extends its restriction. Induction on the coordinate proves
+legality by persistence of both tests. This argument works for arbitrary
+predicates.
+\end{proof}
+
+\begin{lem}\label{schedule}
+There is a choice of predicates such that for every relation
+\(Z(r,u,v)\) on preconditions and pairs, hereditary under strengthening
+of \(r\), some \(a<K\) has the following property. For every
+\(p\in\PP\) with \(a\in S_p\), if \(u\in L^p_v\) and
+\(f^p_a(u)=f^p_a(v)=(i,m)\), then
+\[
+                p\force_{\PP}[Z(\,\cdot\,,u,v)=i].
+\]
+\end{lem}
+\begin{proof}
+By Lemma~\ref{link} the number of preconditions is at most
+\(\lambda\cdot\abs K^{\aleph_0}=\abs K\).
+A table is a partial map \(D:I\times W\times W\rightharpoonup\mathrm{Pre}\).
+There are at most \((\abs K+1)^\lambda=\abs K\) tables.
+Arrange that each occurs unboundedly often in a list
+\((D_a)_{a<K}\), using a surjection from \(K\) onto the product of the
+set of tables with \(K\). Each table occurs \(\abs K\) times, hence on
+an unbounded set since \(K\) is initial. Define
+\[
+  N_a(r,u,v)\iff
+       \exists k\in I\quad D_a(k,u,v)\text{ is defined and }r\le D_a(k,u,v).
+\]
+This completes the definition of \(\PP\).
+
+Now take \(Z\). In each cell \((k,u,v)\) select one \(s\in\PP\)
+with \(k(s)=k\) and \(Z(s,u,v)\) when such a condition exists. Leave
+the other cells blank. The union of the supports of the selected
+conditions has size at most \(\lambda\), whereas
+\(\cof(K)>\lambda\) by K\"onig's theorem. Choose an occurrence \(a\)
+of this table strictly above that union. Every selected \(s\) belongs
+to \(\PP_a\).
+
+Take an equal-column edge as in the lemma. If \(i=0\) and
+\(r\le p\) satisfies \(Z(r,u,v)\), the table has a selected \(s\) at
+\((k(r),u,v)\). By Lemma~\ref{link}, take a common extension \(t\)
+of \(r,s\). Then \(t\res a\le p\res a\) and \(t\res a\le s\), violating
+the zero test in \eqref{legal}. If \(i=1\), let \(r\le p\) be arbitrary.
+By the one test take \(y\le r\res a\) in \(\PP_a\) extending a selected
+\(s\) for the pair. Lemma~\ref{fill} gives \(t\le r\) with
+\(t\res a=y\). Then \(t\le s\), so \(Z(t,u,v)\) holds. This proves
+density and the lemma.
+\end{proof}
+
+\section{The negative model}\label{conclude}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the predicates from Lemma~\ref{schedule}. The size, closure and
+chromatic assertions were proved above. Given a name for a set of
+edges, use the relation saying that the condition forces membership
+of the given unordered pair in that name. Extend this relation to
+preconditions by taking the downward closure of the positive
+conditions. On legal conditions this agrees with the original relation.
+An edge colouring defined only below a condition can be treated by
+the same argument below that condition.
+
+Take \(a\) from Lemma~\ref{schedule}. The generic union of column \(a\)
+is a total function \(f_a:W\to 2\times\omega\), by density of reaching
+any height and including \(a\). On a class \(f_a^{-1}(i,m)\), every
+induced edge has membership bit \(i\). Indeed, a condition recording
+that edge and both column values satisfies the corresponding test in
+the full poset. For bit one, conditions forcing membership are dense
+below it. For bit zero there is no extension forcing membership.
+The forcing theorem gives the assertion in the extension.
+\end{proof}
+
+\begin{remark}[Sharpness of the palette]
+The binary assertion implies the same conclusion for each finite palette
+by taking the common refinement of finitely many countable partitions
+encoding the bits of a colour. It cannot be extended to all countable
+palettes for this graph. Colour an edge from \(u\) to \(v\), \(u<v\),
+by the position of \(u\) in the increasing enumeration of \(L_v\),
+starting at zero. This position is finite. Each colour gives at most
+one smaller neighbour per vertex, hence a forest, since the largest
+vertex of a cycle would have two smaller neighbours. A countable
+partition into sets homogeneous for this colouring would make \(G\)
+countably colourable by using a bipartition inside each class.
+\end{remark}
+
+
+\section{The positive direction and the formal checks}\label{positive}
+For completeness, here is the \(\kappa=\aleph_0\) argument of Hajnal
+and Komj\'ath \cite[Theorem 1]{HK} in the notation of this paper.
+Force with finite sequences of natural numbers, ordered by extension,
+and write \(g\) for the generic sequence. This countable forcing
+preserves \(\omega_1\). Fix ground-model maps \(e_\alpha:\omega\to\omega_1\)
+whose ranges contain every \(\beta<\alpha\), for \(\alpha<\omega_1\).
+For \(\beta<\alpha\) let \(j_\alpha(\beta)\) be the least index mapping
+to \(\beta\).
+
+Work below a condition specifying a graph of chromatic number
+\(\aleph_1\), on an ordinal as vertex set after relabelling, and a
+proper colouring with classes \(A_\alpha\), \(\alpha<\omega_1\).
+For an edge \(\{x,y\}\) with \(x\in A_\beta,\ y\in A_\alpha,\ \beta<\alpha\),
+let \(n\ge j_\alpha(\beta)\) be least such that \(g\res n\) extends
+the starting condition and forces the edge and the two indicated
+memberships. Colour the edge by \(e_\alpha(g(n))\). The definition
+only needs the first \(n\) entries to determine \(n\), leaving the
+next entry free.
+
+Given a countable vertex colouring in the extension with classes
+\(B_i\), choose for each vertex \(x\) a prefix \(p(x)\) of \(g\)
+forcing \(x\in B_{i(x)}\) for a name of this colouring. Some fibre
+\(L\) of \((p(x),i(x))\), say for \((p,i)\), has uncountable chromatic
+number, since there are countably many fibres. If \(B_i\) misses colour
+\(\xi\), take a prefix \(r\) forcing this omission. Some \(\alpha>\xi\)
+has infinitely many distinct smaller \(\beta\) with an edge between
+\(A_\beta\cap L\) and \(A_\alpha\cap L\). Otherwise colour the indices
+up to \(\xi\) injectively in \(\omega\), then colour subsequent indices
+in order avoiding only finitely many earlier neighbours. This would
+countably colour \(L\).
+
+Choose such a \(\beta\) with \(j_\alpha(\beta)\ge\max(\abs p,\abs r)\)
+and a corresponding edge. Its defining prefix \(g\res n\) extends
+both \(p\) and \(r\). Extend this prefix by one entry \(\tau\) with
+\(e_\alpha(\tau)=\xi\). The shortest deciding prefix for that edge
+is unchanged, as the earlier prefixes are the very same conditions.
+Thus this extension forces an edge of colour \(\xi\) inside \(B_i\),
+contradicting \(r\). This proves \(Q\) in the extension.
+
+\paragraph{Scope of the Lean proof.}
+The accompanying Lean 4.34.1 project checks the negative direction.
+In the following list, names without a namespace are in
+\code{Erdos1176.Main}.
+\begin{description}[leftmargin=1em,style=nextline]
+\item[\code{faithful}] In Lean's universe of sets, the first-order sentence
+\(Q\) is equivalent to the proposition in Formal Conjectures \cite{FC}.
+The equivalence is universe-polymorphic in the vertex type. The statement
+and its chromatic cardinal are compared with the upstream sources.
+\item[\code{small\_forcing}] There exists a partial order with top in
+\code{Type 0} whose top forces each axiom of ZFC and \(\neg Q\).
+The stages and the vertices are in the same universe.
+\item[\code{exists\_model}] A nonempty countable structure satisfies all
+ZFC axioms and falsifies \(Q\). No external transitivity or well-foundedness
+is claimed for its membership relation.
+\item[\code{not\_provable}] The first-order calculus does not derive \(Q\)
+from ZFC. The formal consistency conclusion also appears as
+\code{Erdos1176.Final.consistent\_not\_Q}.
+\end{description}
+The proof uses the syntax, model construction and forcing infrastructure
+of \cite{OAI,OCA}. It builds a countable family closed under explicit
+operations in place of the elementary substructure in the exposition.
+The formal model existence and nonderivability theorems are in Lean's
+metatheory. Corollary~\ref{ind} uses ordinary set forcing over ZFC and
+the positive theorem of \cite{HK}. We do not claim a formalization of
+that syntactic relative consistency implication inside a weak base theory.
+The finite-palette observation is also a paper corollary.
+
+\paragraph{Provenance.}
+This research draft was prepared with extensive AI assistance.
+Claude Opus 5.6 produced the initial forcing proof and formal development.
+OpenAI Codex (GPT-6) checked and revised that development, supplied the
+bounded set of stages and compatibility argument, and prepared this
+exposition. Prior results, adapted software and their licences are
+identified here and in the project notices. No external verification
+or priority ruling is implied.
+
+\begin{thebibliography}{9}
+\bibitem{HK}
+A.~Hajnal and P.~Komj\'ath,
+\href{https://kope.web.elte.hu/html/hajkosimult.pdf}{Some remarks on the simultaneous chromatic number},
+\emph{Combinatorica} 23 (2003), 89--104, Theorem~1, pp.~91--92.
+\bibitem{HHKK}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/pdf/2611.00585v1}{Relative independence of the simultaneous chromatic number at \(\aleph_1\)},
+Hexagon 2611.00585v1, posted 18 November 2026, Theorem~1.1.
+\bibitem{FC}
+The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1176.lean}{Erd\H os problem 1176},
+revision \code{e67fd72}.
+\bibitem{OAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/SetTheory/PartitionConsistency}{PartitionConsistency}, revision \code{d8a83e9}.
+\bibitem{OCA}
+\href{https://github.com/fireflySentinel-experiments/open-coloring-axiom}{Open Coloring Axiom formalization},
+revision \code{2e48a94}, modules for names, functions and choice.
+\end{thebibliography}
+\end{document}
