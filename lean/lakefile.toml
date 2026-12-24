@@ -1,6 +1,6 @@
 name = "erdos1176"
 version = "0.1.0"
-defaultTargets = ["Erdos1176"]
+defaultTargets = ["Erdos1176", "Conjunta"]
 
 [leanOptions]
 autoImplicit = false
@@ -18,3 +18,15 @@ name = "Erdos1176"
 [[lean_lib]]
 name = "OAI"
 globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "Puente"
+
+[[lean_lib]]
+name = "Positiva"
+
+[[lean_lib]]
+name = "Interfaz"
+
+[[lean_lib]]
+name = "Conjunta"

@@ -18,6 +18,8 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verify the source inventory and regenerate the statement check
+        run: bash verify.sh --sources
       - name: Compare both source statements with the upstream revision
         run: |
           set -euo pipefail
@@ -36,5 +38,5 @@ jobs:
           axiom-audit-root: Erdos1176
           axiom-audit-allow: propext,Classical.choice,Quot.sound
 
-      - name: Print the conclusions, check axioms and replay the local modules
-        run: bash verify.sh
+      - name: Check both implications, replay with Lean and Lean4Lean and run regression tests
+        run: bash verify.sh --dual

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this research draft by the revision you use."
 title: "A set forcing for the failure of simultaneous chromatic number at aleph one"
-abstract: "A countably closed forcing adds an uncountably chromatic graph on omega one for which every binary edge colouring has a countable homogeneous partition. The negative direction is formalized in Lean. Combined with Hajnal and Komjáth, this gives a relative independence argument for Erdős problem 1176. Prepared with AI assistance."
+abstract: "A countably closed forcing adds an uncountably chromatic graph on omega one for which every binary edge colouring has a countable homogeneous partition. The Lean project formalizes both relative consistency implications under GCH, including the positive direction of Hajnal and Komjáth, for Erdős problem 1176. Prepared with AI assistance."
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-date-released: "2026-12-22"
+version: "III-C3b"
 url: "https://github.com/jrusakie/erdos-1176"
 repository-code: "https://github.com/jrusakie/erdos-1176"

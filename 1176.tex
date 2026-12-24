@@ -16,7 +16,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
 \fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
-\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft III-C3b\enspace$\cdot$\enspace December 2026}
 \fancyfoot[R]{\sffamily\color{accent}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0pt}
@@ -62,12 +62,15 @@
 We give a countably closed set forcing that adds a graph on \(\omega_1\) of chromatic
 number \(\aleph_1\) for which every binary edge colouring admits a countable partition of
 the vertices into homogeneous sets. A reflection property at one ladder is preserved
-through the construction. A bound on the number of compatibility classes gives
+through the construction. A bound on the number of linked sets gives
 bookkeeping in ZFC, with no cardinal arithmetic assumption. This removes the Woodin
 cardinal hypothesis in the negative consistency implication announced by Howe,
 Huffman, Kohlmeyer and Kruer. Together with a theorem of Hajnal and Komj\'ath it gives
-relative independence for Erd\H os problem 1176. We give exact statements of the Lean
-checks and their metatheoretic scope.}
+relative independence for Erd\H os problem 1176. Both answers remain possible under GCH, relative to the consistency of
+ZFC. The Lean supplement proves both relative consistency
+implications with GCH by interpreting constructibility and forcing.
+For the positive direction it formalizes the Cohen argument of
+Hajnal and Komj\'ath.}
 
 \section{The question and the result}
 Write \(Q\) for the assertion that every graph \(G=(V,E)\) of chromatic number
@@ -92,7 +95,7 @@ monochromatic. Edgeless classes are allowed.
 \begin{proof}
 For the negative direction, mark just the edges of colour \(0\) in any putative
 witness \(c\). Each class from Theorem~\ref{main} misses either \(0\) or \(1\).
-Apply the set forcing theorem. For the positive direction use Theorem~1 of
+Apply the set forcing theorem as detailed in Appendix~\ref{transfer}. For the positive direction use Theorem~1 of
 Hajnal and Komj\'ath \cite{HK} with \(\kappa=\aleph_0\).
 Its hypothesis \(\kappa^{<\kappa}=\kappa\) is automatic, and its conclusion
 applies to arbitrary vertex sets.
@@ -100,8 +103,25 @@ applies to arbitrary vertex sets.
 Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} previously announced the negative
 implication from the consistency of a Woodin cardinal, with the same binary
 homogeneity property. Our argument uses a different forcing and does not use
-that implication. The distinction between a consistency result and a ZFC
+that implication. A related use of countable closure under witness functions
+and ladder data occurs in the same authors' work on Taylor's
+conjecture \cite[Sections 5--6]{Taylor}. That result concerns finite
+subgraphs. Here reflection must survive adding columns for all names.
+For context, Xiang \cite{Xiang} uses a first-order formalization of
+constructibility and forcing for three other Erd\H os problems. We make
+no priority claim for the formalization method.
+
+The distinction between a consistency result and a ZFC
 counterexample matters here. In the Cohen extension of \cite{HK}, \(Q\) holds.
+
+\paragraph{Guide to verification.}
+The successor argument in Section~\ref{succ} protects the chromatic
+number against new countable colourings. Section~\ref{book} assigns a
+single coordinate to a name for an entire set of edges. For the
+relative consistency argument, read Appendix~\ref{transfer} together
+with the scope discussion in Section~\ref{positive}. Appendix~\ref{smaller}
+reduces the size bound and treats GCH. Appendix~\ref{antichains}
+changes only the bookkeeping.
 
 \section{Conditions and restrictions}\label{cond}
 All the construction through Section~\ref{conclude} is in ZFC.
@@ -130,6 +150,9 @@ conditions \(P\), a predicate \(R\) on it and \(x\in P\), write
                  \text{ some }z\le y\text{ in }P\text{ satisfies }R .
 \end{aligned}
 \]
+These are order-theoretic tests. For arbitrary \(R\) we use only
+the two displayed definitions. For a downward closed \(R\) the
+positive test is density of \(R\) below \(x\).
 Both tests persist under strengthening. They are incompatible, and a condition
 can always be strengthened to pass one of them.
 
@@ -144,6 +167,8 @@ and the following legality test for all \(v\le h_p\), \(u\in L^p_v\).
 Set \(\PP=\PP_K\). Restriction to \(b\le c\) takes \(\PP_c\) to \(\PP_b\),
 preserves the ordering, and \(\PP_b\subseteq\PP_c\).
 These facts follow directly from the equality of iterated restrictions.
+In particular any legal condition whose support is contained in
+\(b\) belongs to \(\PP_b\), regardless of the level at which we found it.
 The weakest condition has height zero and empty support.
 
 \begin{lem}[Filling columns]\label{fill}
@@ -197,7 +222,8 @@ uncountable. This part is uniform in the predicates \(N_a\).
 Take a large regular \(\Theta\) and a countable elementary substructure
 \(M\prec H_\Theta\) containing all the fixed parameters, including the
 system of posets and the predicates. Extra parameters such as a starting
-condition will be specified when needed. Take \(\Theta\) large enough for
+condition will be specified when needed. Take \(\Theta\) regular above the hereditary sizes
+of the data and their required power sets, large enough for
 the sets of relations below. Write \(d=M\cap\omega_1\), a countable limit
 ordinal. Every countable set belonging to \(M\) is contained in \(M\).
 In particular, for \(p\in M\) its support is contained in \(M\) and
@@ -217,7 +243,7 @@ the right is important.
 
 \begin{lem}\label{generic}
 Goodness is preserved by strengthening at the same level. If \(q\) is
-good, \(D\in M\) is a set of conditions and some extension of \(q\) is
+good, \(D\in M\) is a set of conditions and some extension of \(q\) in \(\PP_b\) is
 in \(D\), then \(q\le s\) for some \(s\in M\cap D\cap\PP_b\).
 Consequently if \(q\) is compatible with \(x\in M\cap\PP_b\), then
 \(q\le x\).
@@ -255,6 +281,13 @@ extends \(p\), and has \(t\res a\le q\).
 \begin{proof}
 We first choose the value at \(d\) of the new column. Then we arrange
 all the requirements for reflection without violating the tests at \(d\).
+The order of these choices matters. Imagine a ladder indexed in order
+by \((0,0),(1,0),(0,1),(1,1),\ldots\), with each point already assigned
+its index as label. Let the test at that point and \(d\) constantly
+select the opposite bit. Every finite part allows a new label at \(d\),
+yet every possible label fails somewhere on the whole ladder. This
+illustrates the obstruction to filling the last row after arbitrary
+earlier choices. It makes no assertion about goodness of those choices.
 
 \paragraph{Choosing a bit.}
 Put \(L=L^q_d\). Strengthen \(q\) to \(q_1\) deciding all the tests
@@ -266,7 +299,8 @@ for all relations \(A\in M\) and all \(r\le q_2\) in \(\PP_a\),
  \exists u\in L\ \exists s\in M\cap\PP_a\
   [c(u)=i,\ r\le s,\ A(s,u)] .
 \end{equation}
-Otherwise choose \(r_0\le q_1\) and \(A_0\in M\) witnessing failure
+To negate this assertion one must have a failure for \emph{each}
+proposed strengthening and bit. Starting with that negation, choose \(r_0\le q_1\) and \(A_0\in M\) witnessing failure
 for \(i=0\), then \(r_1\le r_0\) and \(A_1\in M\) witnessing failure
 for \(i=1\). The relation
 \[
@@ -303,6 +337,9 @@ and every \(r'\le r\) in \(\PP_a\), there is \(t\in\PP_{a+1}\) such that
  t\le x,\qquad t\res a\le r',\qquad
  t\text{ avoids }z\text{ on }F,\qquad A(t,v).
 \end{equation}
+All parameters of \(H\) are in \(M\), including \(x,z,A,a\).
+The external condition \(g\) and ordinal \(d\) are not parameters.
+The finite sets in the definition range over all of \(W\).
 This relation is in \(M\). The set \(B_-\) itself is not used as a parameter.
 
 We need a closure observation. If \(H(s,u)\) holds, densely below \(s\)
@@ -337,6 +374,9 @@ choose \(u\in L\setminus B_-\) and \(s\in M\cap\PP_a\) with \(r\le s\)
 and \(H(s,u)\). Apply the closure observation and Lemma~\ref{generic}
 to the good condition \(r\). The set of conditions below \(s\)
 having the closure property is in \(M\), since \(u<d\).
+In fact density provides an extension of \(r\) in this set.
+Reflection gives a \emph{weaker} condition in the same set, which
+is why we can use it without changing \(r\).
 We obtain \(y\in M\cap\PP_a\) with \(r\le y\le s\) satisfying
 \eqref{closed}. Take
 \(F=B_-\cap(h_x,h_y]\). This set is finite and belongs to \(M\)
@@ -432,6 +472,8 @@ all colourings in the final model, while the tests are needed to define
 the forcing itself. We schedule tables of \emph{preconditions}. A uniform
 compatibility estimate allows us to select a suitable table after the
 forcing has been defined.
+An alternative that uses a chain condition instead of this estimate
+is given in Appendix~\ref{antichains}.
 
 \begin{lem}\label{link}
 There is a map \(k:\mathrm{Pre}\to I\), \(\abs I\le\lambda\),
@@ -491,7 +533,10 @@ an unbounded set since \(K\) is initial. Define
   N_a(r,u,v)\iff
        \exists k\in I\quad D_a(k,u,v)\text{ is defined and }r\le D_a(k,u,v).
 \]
-This completes the definition of \(\PP\).
+This completes the definition of \(\PP\). In particular the
+list is not filtered for legality. At stage \(a\), even a cell
+mentioning a later coordinate is harmless since no \(r\in\PP_a\)
+can extend such a record.
 
 Now take \(Z\). In each cell \((k,u,v)\) select one \(s\in\PP\)
 with \(k(s)=k\) and \(Z(s,u,v)\) when such a condition exists. Leave
@@ -551,8 +596,12 @@ countably colourable by using a bipartition inside each class.
 For completeness, here is the \(\kappa=\aleph_0\) argument of Hajnal
 and Komj\'ath \cite[Theorem 1]{HK} in the notation of this paper.
 Force with finite sequences of natural numbers, ordered by extension,
-and write \(g\) for the generic sequence. This countable forcing
-preserves \(\omega_1\). Fix ground-model maps \(e_\alpha:\omega\to\omega_1\)
+and write \(g\) for the generic sequence. This is a presentation of
+\(\operatorname{Add}(\omega,1)\). Coding each entry \(n\) by \(n\)
+ones followed by a zero identifies this order with the dense subset
+of finite binary strings consisting of the empty string and strings
+ending in zero. Binary strings in turn are dense among finite partial
+binary functions on \(\omega\). This countable forcing preserves \(\omega_1\). Fix ground-model maps \(e_\alpha:\omega\to\omega_1\)
 whose ranges contain every \(\beta<\alpha\), for \(\alpha<\omega_1\).
 For \(\beta<\alpha\) let \(j_\alpha(\beta)\) be the least index mapping
 to \(\beta\).
@@ -584,11 +633,16 @@ and a corresponding edge. Its defining prefix \(g\res n\) extends
 both \(p\) and \(r\). Extend this prefix by one entry \(\tau\) with
 \(e_\alpha(\tau)=\xi\). The shortest deciding prefix for that edge
 is unchanged, as the earlier prefixes are the very same conditions.
+The extension need not lie on the original generic branch. What
+matters is that it extends both \(p\) and the condition \(r\) that forced
+the omission.
 Thus this extension forces an edge of colour \(\xi\) inside \(B_i\),
 contradicting \(r\). This proves \(Q\) in the extension.
 
 \paragraph{Scope of the Lean proof.}
-The accompanying Lean 4.34.1 project checks the negative direction.
+The Lean 4.34.1 project proves the following metatheorems
+for the negative direction. The public baseline is revision
+\href{https://github.com/jrusakie/erdos-1176/tree/c2c87bbb45b11f3fe9b1222f989adfe6713e39c4}{\code{c2c87bb}}.
 In the following list, names without a namespace are in
 \code{Erdos1176.Main}.
 \begin{description}[leftmargin=1em,style=nextline]
@@ -611,20 +665,552 @@ of \cite{OAI,OCA}. It builds a countable family closed under explicit
 operations in place of the elementary substructure in the exposition.
 The formal model existence and nonderivability theorems are in Lean's
 metatheory. Corollary~\ref{ind} uses ordinary set forcing over ZFC and
-the positive theorem of \cite{HK}. We do not claim a formalization of
-that syntactic relative consistency implication inside a weak base theory.
-The finite-palette observation is also a paper corollary.
+the positive theorem of \cite{HK}.
+
+\paragraph{Formal transfer.}
+The separate library \code{Puente} proves the negative consistency
+implication with GCH. Its stage order uses a Hartogs bound followed by
+a well-order of the table codes, with a final level added. It need not
+be the particular ordinal of Section~\ref{book}. The quantitative
+statements about the latter order have separate certificates.
+It gives explicit first-order formulas for the forcing relation and for
+a constructible inner model, and hence a computable translation
+\(\varphi\mapsto\varphi^*\) of sentences. The code uses
+\(\psi=\mathsf{GCH}\land\neg Q\) as a single extra axiom.
+The file \code{Interfaz.lean} proves the passage from two axioms to
+their conjunction for every conclusion by natural deduction.
+Theorem \code{derives\_translation} thus gives the following. If
+\(\ZFC+\mathsf{GCH}+\neg Q\) derives \(\varphi\), then ZFC derives
+\(\varphi^*\). Theorem \code{refutes\_translation} states that ZFC
+derives the negation of \(\bot^*\). Theorem
+\code{main\_relative\_consistency} is the resulting implication
+\(\Con(\ZFC)\Rightarrow\Con(\ZFC+\mathsf{GCH}+\neg Q)\), with no further
+hypothesis. The argument is carried out inside an arbitrary countable
+model of ZFC, which need not be well-founded, and does not use the
+existence of a model proved in \code{exists\_model}. Here
+\(\mathsf{GCH}\) is stated with injections between sets.
+Derivations are obtained from the completeness theorem in Lean's
+metatheory. We do not claim a primitive recursive transformation of
+derivations or a proof in a weak base theory. The library \code{Puente} was written by
+Claude Opus 5.6 during a private audit and awaits human review.
+In \code{Semantica.lean}, \code{Auditoria1176.gch\_exact} checks that
+in Lean's universe of sets the GCH sentence says that
+\(2^\kappa=\kappa^+\) for every infinite cardinal \(\kappa\).
+The theorem \code{using\_closed\_proofs} states the negative
+consistency implication using derivations of falsity with no free variables.
+The supplementary file \code{Interna.lean} also verifies the successor
+interpretation in any membership model of ZFC. Among internally coded
+sets, the power set of an infinite set has the least cardinality
+strictly above that of the set. This comparison uses internal
+injections throughout. In the same file \code{via\_translation}
+combines the two separate assumptions GCH and \(\neg Q\) by natural
+deduction, then uses the translation and refutation theorems above.
+The result \code{with\_GCH} rules out a derivation of \(Q\) in
+\(\ZFC+\mathsf{GCH}\) assuming \(\Con(\ZFC)\).
+
+The file \code{Testigo.lean} extracts a separate statement about the
+graph used in the extension. Given the combinatorial core and a
+generic filter over a countable model, \code{graph\_in\_extension}
+checks, for the same vertex and edge names, that the vertices form
+the internal \(\omega_1\), the edge relation is a graph, and it admits a
+proper colouring by \(\omega_1\) but none by \(\omega\).
+
+\paragraph{The Cohen proof in Lean.}
+The six modules of \code{Positiva} formalize the specialization of
+\cite[Theorem 1]{HK} above. Here are the differences worth checking.
+The strings are finite \emph{in the ground model} \(M\).
+Write \(W\) for the Hartogs well-order of its natural numbers.
+An internal injection between copies of ground sets \(X,Y\) in
+the extension yields an injection \(X\to Y\times P\) in \(M\).
+Indeed, choose a condition below which no stronger condition witnesses
+a collision in the name of the graph of the map. For each \(x\) there
+is a condition below it witnessing a value at \(x\). Choose these
+value--condition pairs in \(M\). This proves that \(W\) remains
+uncountable. The internal \(\omega_1\) of the extension therefore
+embeds into the copy of \(W\). A name for the vertex set likewise
+supplies a ground set into whose copy the vertices inject. Vertices
+outside the image are isolated. The edge relation and the proper
+colouring can both be new.
+
+In \code{Positiva.hk}, \(e_b\) covers the closed segment through \(b\),
+and \(j_b(a)\) is any fixed position of \(a\le b\). Take a common
+strengthening of the class and omission conditions on the branch,
+of length \(m\). The extension argument above implies that for every
+edge in the chosen fibre with labels \(a<b\) and \(b\ge\xi\),
+we have \(j_b(a)<m\). In \(M\), greedily colour the graph on \(W\)
+joining \(a<b\) when \(j_b(a)<m\). Each \(b\) has at most \(m\)
+earlier neighbours. If \(k\) is the resulting colouring, the pair
+\[
+              \bigl(k(a),j_\xi(a)\bigr)
+\]
+countably colours the fibre by its labels \(a\). The first coordinate
+separates the endpoints when \(b\ge\xi\), the second when \(b<\xi\).
+Use a default value of \(j_\xi\) beyond \(\xi\).
+This contradiction uses only internal recursion.
+The map back to the required palette is a surjection, and orienting
+each unordered edge by its distinct labels gives a unique colour.
+
+In \code{Positiva.Conserva} the evaluation of ground subsets of
+\(\Delta\times P\) covers the new subsets of the copy of \(\Delta\).
+For infinite ground \(\Delta\), countability of \(P\) and ground GCH
+bound this family by the ground Hartogs number of \(\Delta\).
+Comparison with that well-order gives the GCH dichotomy in the
+extension. Every infinite set there is internally equinumerous
+with a copy of an infinite ground set, so this covers new sets as well.
+The proof of \(Q\) itself does not require GCH.
+
+\paragraph{The common statement.}
+In \code{Positiva.Final}, \code{forced\_Q} uses a single order
+for \(\mathsf{GCH}\land Q\) over a model of \(\ZFC+\mathsf{GCH}\).
+The same constructible interpretation removes GCH from the hypothesis.
+With \(T=\ZFC+\mathsf{GCH}\), \code{both\_relative\_consistencies}
+and \code{independence} give, assuming only \(\Con(\ZFC)\),
+\[
+ \Con(T+Q)\ \land\ \Con(T+\neg Q),\qquad
+ T\nvdash Q\ \land\ T\nvdash\neg Q .
+\]
+These are two theories. In \code{Conjunta.lean}, \code{same\_sentences}
+checks the shared definitions with ZFC expanded as ZF plus Choice.
+The theorem \code{by\_translations} derives the two consistency
+implications for closed proofs directly from the translations and
+refutations of translated falsity. Weakening also gives
+nonderivability of either sign in ZFC under the same hypothesis.
+
+\paragraph{Other checks.}
+The supplement \code{Palette.lean} checks the two combinatorial
+implications of Remark~12 for an oriented edge predicate.
+Applying them inside the extension is a paper corollary.
+
+In the separate audit supplement, \code{Audit.lean} proves closure
+and the displayed original size bound for the same witness, and
+gives a coordinate deciding membership in any named set on every
+recorded edge with equal entries. This is a forcing-level lemma.
+In the smaller variant of Appendix~\ref{smaller},
+\code{Second1176.joint} in \code{NamedEdges.lean} combines the order
+bounds with the graph and chromatic assertions. For any name for a set
+of edges it supplies one total column. For a named class a bit is decided
+densely before the edge and its endpoints are chosen. It then determines
+membership for every such edge at all stronger conditions. This last
+clause is stated using the forcing relation directly.
 
 \paragraph{Provenance.}
 This research draft was prepared with extensive AI assistance.
 Claude Opus 5.6 produced the initial forcing proof and formal development.
 OpenAI Codex (GPT-6) checked and revised that development, supplied the
 bounded set of stages and compatibility argument, and prepared this
-exposition. Prior results, adapted software and their licences are
+exposition. For this revision OpenAI Codex (GPT-6.3-Astra)
+audited the argument, developed the smaller order, added Appendices A and B and the supplementary
+Lean files, and checked the cited statements and the pinned build.
+A further Claude Opus 5.6 review of a mathematical extract prompted
+clarifications in Lemma~5 and Appendix~\ref{smaller}. GPT-6.3-Astra
+evaluated the review, wrote the additional named-edge check and
+prepared the second revision.
+The bookkeeping of Appendix~\ref{antichains} was developed by GPT-6.3-Astra
+from a suggestion of Claude Opus 5.6 restricted to GCH. Claude Opus 5.6
+checked the version without GCH, added Remark~\ref{ccnotlinked} and wrote
+the text of that appendix.
+GPT-6.3-Astra integrated these changes and wrote the additional
+semantic and proof-calculus checks in \code{Semantica.lean},
+\code{Interna.lean} and \code{Esquemas.lean}, the last-row example and
+its combinatorial check in \code{Obstruccion.lean}, and the
+interface tests in \code{Interfaz.lean}. It extracted \code{Testigo.lean}
+from the proof in \code{Puente}. Claude Opus 5.6 wrote the six modules of
+\code{Positiva} and supplied further AI-assisted checks of that proof.
+GPT-6.3-Astra reviewed the positive construction, wrote
+\code{Conjunta.lean}, prepared the account of the formal argument
+and developed the joint verification scripts.
+The technical
+supplement records the software versions and the scope of the kernel
+checks.
+The appendices and revisions still await the author's review.
+Prior results, adapted software and their licences are
 identified here and in the project notices. No external verification
 or priority ruling is implied.
 
+\appendix
+\section{From the construction to relative consistency}\label{transfer}
+
+The background result here is the ordinary set forcing theorem, including
+preservation of each ZFC axiom instance and the finite-fragment form of
+the generic model theorem \cite[Chapter VII, Sections 1--4 and 9]{Kunen}.
+The sentence \(Q\) uses unordered pairs of distinct vertices and set
+graphs on arbitrary sets. We detail how to use this background without
+postulating a transitive model of ZFC.
+
+\paragraph{The ground-theory assertion.}
+ZFC proves that a nonempty set order with top forces \(\neg Q\).
+For this fixed sentence the assertion is first order. Its proof has
+the following dependencies.
+\begin{enumerate}
+\item Choose \(W,\lambda,K\). Form the set of raw records, fix separating
+sequences by choice, and list the partial tables. A table entry need
+not be legal. Its comparison with a raw record uses only their entries.
+Legality at a coordinate uses only the corresponding earlier partial
+order. Thus the definition is set recursion of length \(K+1\).
+\item Restriction and filling project the order onto every earlier
+order. Fusion decides an entire proposed sequence of ordinals of
+length \(\omega\) below a stronger condition. The old \(\omega_1\)
+is still uncountable, and its members retain their old injections
+into \(\omega\).
+\item For each name for a proper countable colouring and condition
+forcing this, form the sequence of decision relations using
+definability of forcing. Take the countable elementary substructure
+only now. It is an elementary substructure of a set structure in the
+ground universe. Its trace and Sections~3--5 contradict the proposed
+proper colouring. The identity colouring gives the upper bound.
+\item Fix any condition \(p_0\) and name \(\dot X\) which \(p_0\)
+forces to be a subset of the edges. On raw records put
+\[
+ Z(r,u,v)\ \longleftrightarrow\
+ \exists s\in\PP\ \bigl(r\le s\le p_0\ \land\
+ s\force\{\check u,\check v\}\in\dot X\bigr).
+\]
+On legal records below \(p_0\) this is exactly positive forcing.
+It is a ground set by separation, even for a name for a new subset.
+Its one-witness table already occurs in the list. We need no claim
+that the name belongs to an earlier extension.
+\item Conditions reaching any given \(v\) and containing the resulting
+coordinate \(a\) are dense. A condition below \(p_0\) recording an
+edge with equal entries forces membership when the bit is one, by
+density, and forces nonmembership when the bit is zero, by negation.
+Any alleged offending edge can first be decided as a pair of ground
+ordinals and the condition then extended to record the column and
+ladder. Old entries cannot change. Thus \(p_0\) forces that the fibres
+of this single column work simultaneously. Apply this to the zero
+fibre of any proposed edge colouring. Code \(2\times\omega\) in
+\(\omega\). Every fibre misses a colour, including the empty ones.
+\end{enumerate}
+
+\paragraph{Translation of a contradiction.}
+Given a derivation of absurdity from \(\ZFC+\neg Q\), use an order
+satisfying the preceding assertion as a parameter. Translate the
+formulas of this particular finite proof by forcing, with free
+variables ranging over names. For each ZFC axiom actually used the
+forcing theorem supplies a ZFC proof of its translation. For the
+extra axiom use the construction. Soundness of the forcing
+interpretation for first-order logic yields that the top forces
+absurdity. Equivalently, in the regular open completion, consequences
+of the given axioms have Boolean value one, whereas absurdity has
+value zero. The order is nonempty, so the completion is nontrivial.
+Discharge the parameter by existence. This converts the given
+contradiction into a ZFC contradiction. We never need a truth
+predicate for the universe. Hence
+\[
+  \Con(\ZFC)\ \Longrightarrow\ \Con(\ZFC+\neg Q).
+\]
+
+\paragraph{Alternative check by finite fragments.}
+For each fixed finite list \(F\) from \(\ZFC+\neg Q\), ZFC proves
+that some nonempty set \(A\), with inherited membership, satisfies
+the conjunction of the formulas of \(F\) relativized to \(A\).
+Indeed take a finite ground fragment sufficient for the construction
+and the generic model theorem for this list. Include the auxiliary
+requirements for names, valuation, the truth lemma and the proofs of
+the listed axiom instances. Such a fragment suffices by the
+finite-proof form of that theorem \cite[Chapter VII]{Kunen}.
+In ZFC, reflection into a rank segment, downward L\"owenheim--Skolem
+and transitive collapse give a countable transitive model \(M_0\)
+of this \emph{fragment}. Inside \(M_0\) use its own cardinals,
+sequences and tables. Outside \(M_0\) enumerate its dense sets and
+take a generic filter. The set \(A=M_0[G]\) works. External closure
+of the order computed in \(M_0\) is unnecessary. The fragment may
+depend on \(F\).
+
+If \(B\) is consistent and proves each such existence sentence for
+finite lists from \(T\), take a model \((D,R)\) of \(B\) by completeness.
+For its witness \(a\in D\) use the domain \(\{x\in D:x\,R\,a\}\)
+with the restricted relation. Induction on each actual formula
+identifies relativized satisfaction with satisfaction in this domain,
+even for externally ill-founded \(R\). Each finite fragment of \(T\)
+is consistent, hence so is \(T\) by finite support of derivations.
+The supplement \code{Transfer.lean} checks this last general argument,
+including relativization. Its hypothesis is precisely the family of
+base-theory proofs above. Constructing those proofs in the object
+calculus remains outside that particular check. The separate
+translation in Section~\ref{positive} bypasses this family of proofs.
+
+
+\section{Smaller bookkeeping and cardinal arithmetic}\label{smaller}
+This refinement uses the ranges of the data in Section~6.
+Theorem~\ref{main} retains the original bound to match the Lean
+construction. A separate Lean variant verifies the smaller size and linked cover
+for the continuum parameter, together with closure and the forcing
+conclusion. The exact cardinal arithmetic for this particular order
+and the assertion about the same graph after adding a Cohen real
+are proved on paper. The separate formal consistency theorem with
+GCH in Section~\ref{positive} does not identify the two forcing orders.
+
+\begin{prop}
+Write \(\rho=2^{\aleph_0}\) in the ground universe.
+For any \(\mu\ge\rho\) with \(\mu^{\aleph_0}=\mu\), one may
+use \(K\) of cardinality \(2^\mu\) and a cover by \(\mu\) linked
+sets. In particular an order of size at most \(2^{\rho}\)
+suffices in ZFC. With \(\mu=\rho\) it forces CH and
+\(2^{\aleph_1}=(2^{\rho})^V\), where the right side is a
+preserved ground cardinal.
+\end{prop}
+\begin{proof}
+Replace \(T\) by any set of size \(\mu\). For each fixed countable
+height the ladders are coded by a subset of a countable square,
+and a column by a countable sequence in a countable alphabet.
+There are at most \(\rho\) choices for each. Across all heights
+this remains true since \(\aleph_1\le\rho\).
+A mask is a real. The last component of the key is a \emph{countable}
+set of mask--column pairs, so has at most
+\(\rho^{\aleph_0}=\rho\) possibilities, including the
+empty set. The test sequence has at most \(\mu\) possibilities.
+Use the range of the key function as \(I\).
+Compatibility still follows from agreement on common columns.
+Sections~3--5 work for any ordinal of stages and arbitrary predicates.
+The cardinal estimates enter in counting preconditions, counting tables
+and bounding the union of the selected supports. With \(\kappa=2^\mu\),
+\(\kappa^{\aleph_0}=\kappa^\mu=\kappa\) and
+\(\operatorname{cf}(\kappa)>\mu\). These are precisely the estimates
+needed for the supports, tables and choice of a late occurrence.
+
+Take \(\mu=\rho\). Antichains have size at most \(\rho\),
+so \(\kappa\) is preserved. For each ground real \(r\subseteq\omega\)
+it is dense to code \(r\) on a fresh ladder. Given \(p\), set
+\(\alpha=h_p+1\) and \(v=\alpha+\omega\). Extend the ladder part
+to \(v\) with \(L_v=\{\alpha+n:n\in r\}\) and all intervening
+ladders empty. The bounded initial segments of \(L_v\) are finite.
+Lift from level zero by Lemma~\ref{fill}. Reading the codes at
+\(\alpha+\omega\) for all \(\alpha<\omega_1\) covers all old reals.
+Closure adds no reals, and \(\omega_1\) is preserved. This proves CH.
+In particular the forcing can collapse the old continuum.
+
+For any two distinct stages first include both in the support,
+then add a new top with empty ladder and give the two columns distinct
+values there. Legality follows by persistence, so the generic columns
+are pairwise distinct. They give \(\kappa\) subsets of \(\omega_1\)
+by coding their graphs. Conversely each subset name is equivalent
+to one described by an antichain of positive decisions for each
+ordinal below \(\omega_1\), maximal among positive decisions. Indeed
+any positive decision is compatible with a selected one, so the
+selected cones are dense below it. There are at most
+\((\kappa^{\rho})^{\aleph_1}=\kappa\) such codes in the ground
+universe. This gives the other inequality.
+\end{proof}
+
+\paragraph{Code for the smaller order.}
+In the separate variant, \code{Stage.lean} stores the ladder relation
+as a countable set of pairs and each column as its countable graph
+through the height. The last field is a countable set of masks paired
+with these graphs. The height recovers the default values outside
+the domain. The proof of \code{key\_spec} decodes exactly the
+agreement needed by the original compatibility proof.
+\code{Capacity.lean} bounds countable subsets by an optional sequence,
+using the empty option for the empty set. All later arguments are
+unchanged. The theorem \code{Reduced1176.certificate} in
+\code{AuditSharp.lean} combines the conclusions for one order.
+\begin{cor}
+If ZFC is consistent, so are \(\ZFC+\mathsf{GCH}+\neg Q\)
+and \(\ZFC+\mathsf{GCH}+Q\).
+More precisely, \(\ZFC+\mathsf{GCH}\) proves the existence of
+a forcing \(\PP\) and a graph name \(\dot G\) such that \(\PP\)
+forces GCH and that \(\dot G\) is a graph on \(\omega_1\)
+of chromatic number \(\aleph_1\) with the binary partition property
+of Theorem~\ref{main}.
+The two-step forcing \(\PP*\operatorname{Add}(\omega,1)\) forces GCH,
+\(Q\) and \(\chi(\dot G)=\aleph_1\), with the first-stage name
+lifted to the iteration.
+\end{cor}
+\begin{proof}
+Work first in \(\ZFC+\mathsf{GCH}\).
+The smaller order has size at most \(\aleph_2\), is countably closed
+and has the \(\aleph_2\)-chain condition. Thus it preserves cardinals
+and cofinalities. CH was proved above. For each infinite
+\(\nu\ge\aleph_1\) there are at most
+\((\aleph_2^{\aleph_1})^\nu=2^\nu\) ground codes for subsets of
+\(\nu\), by the same antichain argument. Old subsets remain
+distinct, so GCH persists. The countable Cohen forcing also preserves
+GCH and forces \(Q\) by Section~\ref{positive}. Indeed, in the intermediate
+model, the Cohen order \(C\) is countable and ccc. A name for a subset of
+any infinite cardinal \(\nu\) can be coded by a subset of \(\nu\times C\)
+using antichains of positive decisions. Thus there are at most
+\(2^\nu\) codes. Cardinals and the distinction between old subsets
+are preserved. This estimate includes \(\nu=\aleph_0\) even though
+Cohen forcing adds a real.
+If a condition in that countable order forced a proper colouring of
+the old graph by natural numbers, choose in the ground model, for
+each vertex, a stronger condition deciding its colour. The pair
+consisting of this condition and the decided integer is a proper
+countable ground colouring, a contradiction. In particular, the zero fibre of any witness for this graph
+after Cohen forcing must be new. An old zero fibre would retain its
+old homogeneous partition, contradicting the witness property.
+In fact the preservation argument works for any countable union
+of linked sets of conditions. Replace the deciding condition by
+its linked-set index in the ground colouring. Two adjacent vertices
+with equal codes would have compatible conditions deciding the same
+integer, which is impossible. The combinatorial step is checked in
+\code{Palette.lean} as \code{linked\_obstruction}.
+
+For each sign, apply the proof translation in Appendix~\ref{transfer}
+with base theory \(\ZFC+\mathsf{GCH}\). The additional ground axiom
+is available when proving that the relevant order preserves GCH.
+The constructible universe theorem gives
+\(\Con(\ZFC)\Rightarrow\Con(\ZFC+\mathsf{GCH})\).
+Composing the implications proves the two consistency claims.
+This use of \(L\) puts no constructibility requirement on the final model.
+\end{proof}
+
+
+\section{Bookkeeping by small antichains}\label{antichains}
+This appendix is an alternative to Section~\ref{book}. It replaces the keys
+of Lemma~\ref{link} and the tables of Lemma~\ref{schedule} by maximal
+antichains. The definition of the orders, Lemmas~\ref{fill}, \ref{fusion},
+\ref{successor} and~\ref{extend}, and Proposition~\ref{chromatic} are used
+unchanged. It is therefore a second proof of the bookkeeping only, and gives
+no separate confirmation of the successor step.
+
+Put \(\rho=2^{\aleph_0}\), \(\kappa=2^\rho\), and write \([W]^2\) for the set
+of unordered pairs from \(W\). Then \(\abs{[W]^2}=\aleph_1\le\rho\).
+
+\begin{lem}[Chain condition]\label{cc}
+Let \(K\) be any ordinal and let the predicates be arbitrary. Every antichain
+of \(\PP_K\) has size at most \(\rho\).
+\end{lem}
+\begin{proof}
+Two conditions with the same height, the same ladders and the same columns at
+their common coordinates have a common extension. Keep the height and the
+ladders and take the union of the columns. By induction on the coordinate
+\(a\) the restriction of the union to \(a\) belongs to \(\PP_a\) and extends
+the restriction to \(a\) of whichever condition has \(a\) in its support, so
+the tests of that condition persist.
+
+Suppose that \(A\) is an antichain with \(\abs A>\rho\). Take a large regular
+\(\theta\) and an elementary substructure \(U\) of \(H_\theta\) with
+\(\abs U=\rho\), \(W\subseteq U\), \(A\) and the parameters in \(U\), and every
+countable subset of \(U\) an element of \(U\). It is the union of a continuous
+elementary chain of length \(\omega_1\) of structures of size \(\rho\), each
+containing the countable subsets of the previous ones. This uses
+\(\rho^{\aleph_0}=\rho\). Unlike the structures of Section~\ref{reflect}, \(U\)
+is uncountable.
+
+Choose \(p\in A\setminus U\) and put \(R=S_p\cap U\). The height of \(p\), its
+ladders, \(R\) and the columns of \(p\) indexed by \(R\) are given by countable
+sets of finite tuples from \(U\), so they belong to \(U\). By elementarity some
+\(q\in A\cap U\) has the same height and ladders, support containing \(R\) and
+the same columns at \(R\). Its support is a countable element of \(U\), hence a
+subset of \(U\). Consequently \(S_p\cap S_q=R\). By the first paragraph \(p\)
+and \(q\) are compatible. They are distinct, since \(q\in U\) and
+\(p\notin U\). This contradicts the choice of \(A\).
+\end{proof}
+
+From now on \(K\) is the initial ordinal of size \(\kappa\).
+
+\begin{lem}[Assignment of stages]\label{assign}
+Let \(\mathcal D\) be the family of all subsets of \(\mathrm{Pre}\times[W]^2\)
+of size at most \(\rho\). There is an injection \(D\mapsto a(D)\) from
+\(\mathcal D\) to \(K\) such that \(S_s\subseteq a(D)\) whenever \((s,e)\in D\).
+\end{lem}
+\begin{proof}
+There are at most \(\rho\) choices for the height and the ladders of a
+precondition and at most \(\rho\) for a column of given height. Hence
+\(\abs{\mathrm{Pre}}\le\kappa^{\aleph_0}=\kappa\) and
+\(\abs{\mathcal D}\le\kappa^\rho=\kappa\). For \(D\in\mathcal D\) the union of
+the supports \(S_s\), \((s,e)\in D\), has size at most \(\rho\), and
+\(\cof(\kappa)>\rho\) by K\"onig's theorem, so it is bounded in \(K\). Well-order
+\(\mathcal D\) in type at most \(\kappa\) and choose the values recursively. At
+each step fewer than \(\kappa\) values have been used, while every final segment
+of the initial ordinal \(K\) has size \(\kappa\). Regularity of \(\kappa\) is
+not needed.
+\end{proof}
+
+Preconditions, \(\mathcal D\) and the assignment do not mention legality. Define
+\[
+ N_{a(D)}(y,u,v)\iff\exists s\ \bigl((s,\{u,v\})\in D\ \land\ y\le s\bigr),
+\]
+let \(N_a\) be the empty relation at the remaining stages, and form the orders
+\(\PP_b\), \(b\le K\), of Section~\ref{cond} for these predicates. Put
+\(\PP=\PP_K\).
+
+\begin{prop}\label{onecolumn}
+Let \(p_0\in\PP\) force that \(\dot X\) is a set of edges of \(G\). There is
+\(a<K\) such that \(p_0\) forces the following for all \((i,m)\in\col\). If
+\(i=1\), every edge of \(G\) inside the class \(f_a^{-1}(i,m)\) belongs to
+\(\dot X\). If \(i=0\), none does.
+\end{prop}
+\begin{proof}
+For \(e\in[W]^2\) put
+\(Z_e=\{r\in\PP:r\le p_0,\ r\force\check e\in\dot X\}\). This set is closed
+under strengthening. Let \(A_e\) be an antichain of \(\PP\), possibly empty,
+that is maximal among those contained in \(Z_e\). Every element of \(Z_e\) is
+compatible with an element of \(A_e\). By Lemma~\ref{cc} the set
+\(D=\{(s,e):e\in[W]^2,\ s\in A_e\}\) belongs to \(\mathcal D\). Let \(a=a(D)\).
+This single stage serves all pairs \(e\). Each \(s\in A_e\) is legal and has
+support below \(a\), so \(s\in\PP_a\). Put
+\(C_e=\{y\in\PP_a:y\le s\text{ for some }s\in A_e\}\).
+
+We claim that for every \(p\in\PP\)
+\begin{equation}\label{transfer-hit}
+ (\exists r\in\PP)\ (r\le p\ \land\ r\in Z_e)\iff
+ (\exists y\in\PP_a)\ (y\le p\res a\ \land\ y\in C_e).
+\end{equation}
+From left to right, take \(s\in A_e\) and a common extension \(t\) of \(r\) and
+\(s\). Then \(t\res a\le p\res a\) and \(t\res a\le s\res a=s\). From right to
+left, let \(y\le s\in A_e\). Lemma~\ref{fill} gives \(t\le p\) in \(\PP\) with
+\(t\res a=y\). Then \(t\le y\le s\), hence \(t\in Z_e\).
+
+Now let \(p\in\PP\), \(a\in S_p\), \(u\in L^p_v\) and
+\(f^p_a(u)=f^p_a(v)=(i,m)\), and put \(e=\{u,v\}\). By \eqref{legal},
+\(p\res a\) passes the test \([C_e=i]\) in \(\PP_a\). If \(i=0\), then
+\eqref{transfer-hit} shows that no extension of \(p\) is in \(Z_e\). If \(i=1\)
+and \(r\le p\), then \(r\res a\le p\res a\), so some \(y\le r\res a\) is in
+\(C_e\), and \eqref{transfer-hit} for \(r\) gives an extension of \(r\) in
+\(Z_e\). Thus \(Z_e\) is dense below \(p\).
+
+Let \(H\) be a generic filter containing \(p_0\), and let \(e=\{u,v\}\) be an
+edge with both ends in the class of \((i,m)\). By density some \(p\in H\) has
+\(a\in S_p\) and height at least \(\max(u,v)\), and it records the edge and the
+two values. We may take \(p\le p_0\). If \(i=1\), then \(H\) meets \(Z_e\). If
+\(i=0\), no extension of \(p\) forces \(\check e\in\dot X\), since any such
+extension would be in \(Z_e\). Hence \(p\force\check e\notin\dot X\).
+\end{proof}
+
+With Proposition~\ref{chromatic} this gives the conclusion of
+Theorem~\ref{main} for an order of size at most \(2^{2^{\aleph_0}}\) all of
+whose antichains have size at most \(2^{\aleph_0}\). Names for sets of edges
+defined only below a condition \(p_0\) are covered by the statement. In the
+estimates of Appendix~\ref{smaller} for subsets of \(\omega_1\) and of larger
+cardinals only the size and this chain condition are used.
+
+\paragraph{Under GCH.} One may take \(K=\omega_2\). For each \(\beta<\omega_2\)
+there are at most \(\aleph_1\) preconditions with support in \(\beta\), since
+\(\aleph_1^{\aleph_0}=\aleph_1\), and at most \(\aleph_2\) subsets of the product
+of this set with \([W]^2\). List all pairs of a \(\beta\) and such a subset in
+type \(\omega_2\), assigning to each a stage not below its \(\beta\). A set of
+\(\aleph_1\) records has bounded support by regularity of \(\omega_2\). The rest
+of the proof is the same.
+
+\begin{remark}[Chain condition and linked covers]\label{ccnotlinked}
+A cover by \(\rho\) linked sets implies that antichains have size at most
+\(\rho\). The converse fails for these orders. Lemma~\ref{cc} holds for every
+ordinal \(K\), whereas \(\PP_K\) is not a union of \(\rho\) linked sets when
+\(\abs K>2^\rho\), for any choice of the predicates. Suppose that
+\(\PP_K=\bigcup_{\xi<\rho}P_\xi\) with every \(P_\xi\) linked. For \(a<K\) let
+\(g(a)\) be the set of pairs \((\xi,j)\in\rho\times2\) such that some
+\(p\in P_\xi\) has \(a\in S_p\) and \(f^p_a(0)=(0,j)\). Given \(a\ne b\),
+consider the condition of height \(0\) with support \(\{a,b\}\) and values
+\((0,0)\) and \((0,1)\) at the vertex \(0\). It is legal because it records no
+edge. It belongs to some \(P_\xi\), so \((\xi,0)\in g(a)\). It is incompatible
+with every condition that has value \((0,0)\) in column \(b\) at \(0\), so
+\((\xi,0)\notin g(b)\). Thus \(g\) is an injection of \(K\) into the power set of
+\(\rho\times2\). For \(\abs K\le2^\rho\) a cover does exist by the keys of
+Lemma~\ref{link} in the form of Appendix~\ref{smaller}. The argument of this
+appendix does not produce it, and it does not need it.
+\end{remark}
+
+\paragraph{Status.} The file \code{PrefixTests.lean} verifies \eqref{transfer-hit}
+and the resulting equivalence for each test. It treats abstract orders
+with a projection and a predense set of witnesses. The chain condition, the assignment
+of stages and Remark~\ref{ccnotlinked} are paper proofs.
+
+
 \begin{thebibliography}{9}
+\bibitem{Kunen}
+K.~Kunen, \emph{Set Theory: An Introduction to Independence Proofs},
+North-Holland, 1980, Chapters IV, VI and VII.
 \bibitem{HK}
 A.~Hajnal and P.~Komj\'ath,
 \href{https://kope.web.elte.hu/html/hajkosimult.pdf}{Some remarks on the simultaneous chromatic number},
@@ -640,8 +1226,20 @@ revision \code{e67fd72}.
 \bibitem{OAI}
 OpenAI,
 \href{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/SetTheory/PartitionConsistency}{PartitionConsistency}, revision \code{d8a83e9}.
+\bibitem{Taylor}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00746v1}{A ZFC counterexample to Taylor's conjecture on finite subgraphs},
+Hexagon 2611.00746v1.
+\bibitem{Xiang}
+C.~Xiang,
+\href{https://hexagonmath.org/pdf/2612.00709v1}{A unified first-order ZFC, constructibility, and forcing framework in Lean 4},
+Hexagon 2612.00709v1, problems 1127, 623 and 474.
 \bibitem{OCA}
-\href{https://github.com/fireflySentinel-experiments/open-coloring-axiom}{Open Coloring Axiom formalization},
+Q.~Gu,
+\href{https://hexagonmath.org/2612.02443v3}{Todor\v cevi\'c's Open Coloring Axiom is consistent with a large continuum},
+Hexagon 2612.02443v3, p.~2.
+
+\href{https://github.com/fireflySentinel-experiments/open-coloring-axiom/tree/2e48a94a6daaba1b42ff55c7404534fb3d89fa0c}{Open Coloring Axiom formalization},
 revision \code{2e48a94}, modules for names, functions and choice.
 \end{thebibliography}
 \end{document}

@@ -168,8 +168,10 @@ end Pre
 
 /-! ## Forcing about names of pairs, and legality -/
 
-/-- `Frc C R p i`: in the forcing notion `C`, the condition `p` forces that some member of the generic
-filter satisfies `R` (`i = true`), or that none does (`i = false`). -/
+/-- Two order tests on the cone of p. True means R is dense below p.
+False means no extension of p in C satisfies R. For R closed under
+strengthening these express that the generic filter meets R or avoids R,
+respectively. The order tests themselves require no closure of R. -/
 def Frc (C : Set (Pre W K)) (R : Pre W K → Prop) (p : Pre W K) : Bool → Prop
   | false => ∀ r ∈ C, r ≤ p → ¬ R r
   | true => ∀ r ∈ C, r ≤ p → ∃ r' ∈ C, r' ≤ r ∧ R r'
@@ -201,8 +203,8 @@ theorem Frc.unique {C : Set (Pre W K)} {R : Pre W K → Prop} {p : Pre W K} (hp 
 abbrev Names (W : Type u) (K : Type v) [LinearOrder W] := K → Pre W K → W → W → Prop
 
 /-- The coordinate `a` of `p` is a legal partial partition: inside a piece with first index `i`
-there are only edges `uv` such that `p|a` forces `uv ∈ Z_a` (if `i = true`), or `uv ∉ Z_a`
-(if `i = false`). The recursion is on `a`; the conditions of `P_a` are those with support below
+every edge `uv` passes the order test `Frc` for `N a · u v` at `p|a` with bit `i`.
+For arbitrary N this is just the displayed order test. The recursion is on `a`; the conditions of `P_a` are those with support below
 `a` that are legal at all their coordinates. -/
 def LegalAt [WellFoundedLT K] (N : Names W K) (a : K) (p : Pre W K) : Prop :=
   ∀ v ≤ p.ht, ∀ u ∈ p.lad v, p.col a u = p.col a v →
