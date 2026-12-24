@@ -1,4 +1,9 @@
-import Puente.Godel
+module
+
+public import Puente.Godel
+
+@[expose] public section
+
 
 /- OpenAI Codex. Audit check. Only the negative branch is supplied
    by this file. The last theorem is a conditional interface test. -/

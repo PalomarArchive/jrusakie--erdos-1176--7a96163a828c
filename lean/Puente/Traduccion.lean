@@ -1,5 +1,10 @@
-import Puente.Extension
-import Puente.Logica
+module
+
+public import Puente.Extension
+public import Puente.Logica
+
+@[expose] public section
+
 
 set_option linter.style.haveILetI false
 

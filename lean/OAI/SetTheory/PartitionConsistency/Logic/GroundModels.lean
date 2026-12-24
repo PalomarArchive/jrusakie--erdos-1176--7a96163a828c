@@ -1,8 +1,14 @@
-import Mathlib
-import OAI.SetTheory.PartitionConsistency.Logic.Proofs
-import OAI.SetTheory.PartitionConsistency.Logic.SetLanguage
-import OAI.SetTheory.PartitionConsistency.Logic.CountableModels
-import OAI.SetTheory.PartitionConsistency.Logic.Completeness
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+public import OAI.SetTheory.PartitionConsistency.Logic.Proofs
+public import OAI.SetTheory.PartitionConsistency.Logic.SetLanguage
+public import OAI.SetTheory.PartitionConsistency.Logic.CountableModels
+public import OAI.SetTheory.PartitionConsistency.Logic.Completeness
+
+@[expose] public section
+
 
 namespace OAI
 

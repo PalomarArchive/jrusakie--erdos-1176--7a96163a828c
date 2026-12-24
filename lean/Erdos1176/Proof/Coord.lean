@@ -1,5 +1,10 @@
-import Erdos1176.Proof.Closed
-import Erdos1176.Proof.Capacity
+module
+
+public import Erdos1176.Proof.Closed
+public import Erdos1176.Proof.Capacity
+
+@[expose] public section
+
 
 /-!
 # Every name of a set of pairs is treated by a stage

@@ -1,6 +1,11 @@
-import Puente.Etapas
-import Puente.Reduccion
-import Puente.Conservacion
+module
+
+public import Puente.Etapas
+public import Puente.Reduccion
+public import Puente.Conservacion
+
+@[expose] public section
+
 
 /-!
 # The levels, the core in every model, and the relative consistency

@@ -1,4 +1,10 @@
-import Mathlib
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+
+@[expose] public section
+
 
 /-!
 # Erdős Problem 1176: the statement

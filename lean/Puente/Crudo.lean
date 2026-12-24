@@ -1,4 +1,9 @@
-import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
+module
+
+public import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
+
+@[expose] public section
+
 
 /-!
 # Relations definable with parameters

@@ -1,4 +1,9 @@
-import Puente.Hartogs
+module
+
+public import Puente.Hartogs
+
+@[expose] public section
+
 
 /-!
 # The flat forcing inside an arbitrary model of ZFC

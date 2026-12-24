@@ -1,4 +1,9 @@
-import Puente.NoQ
+module
+
+public import Puente.NoQ
+
+@[expose] public section
+
 
 /-!
 # The relative consistency reduced to a combinatorial statement inside one model

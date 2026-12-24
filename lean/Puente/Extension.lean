@@ -1,4 +1,9 @@
-import Puente.Nombres
+module
+
+public import Puente.Nombres
+
+@[expose] public section
+
 
 /-!
 # The generic extension of an arbitrary countable model satisfies ZFC

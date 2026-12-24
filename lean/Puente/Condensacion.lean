@@ -1,4 +1,9 @@
-import Puente.Envolvente
+module
+
+public import Puente.Envolvente
+
+@[expose] public section
+
 
 /-!
 # Condensation

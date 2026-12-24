@@ -1,4 +1,9 @@
-import Puente.Pasos
+module
+
+public import Puente.Pasos
+
+@[expose] public section
+
 
 /-!
 # Countable closed families and monochromatic edges, internally

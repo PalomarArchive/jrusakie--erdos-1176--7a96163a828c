@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Succ
+module
+
+public import Erdos1176.Proof.Succ
+
+@[expose] public section
+
 
 /-!
 # step 0, the limit step, and the iteration theorem

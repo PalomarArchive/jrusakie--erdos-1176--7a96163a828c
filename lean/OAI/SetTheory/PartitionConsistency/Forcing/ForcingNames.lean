@@ -1,7 +1,13 @@
-import Mathlib
-import OAI.SetTheory.PartitionConsistency.Forcing.ForcingQuotient
-import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
-import OAI.SetTheory.PartitionConsistency.Forcing.SupportFilter
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+public import OAI.SetTheory.PartitionConsistency.Forcing.ForcingQuotient
+public import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
+public import OAI.SetTheory.PartitionConsistency.Forcing.SupportFilter
+
+@[expose] public section
+
 
 namespace OAI
 

@@ -1,4 +1,9 @@
-import Puente.Ordinales
+module
+
+public import Puente.Ordinales
+
+@[expose] public section
+
 
 /-!
 # The constructible structure on the ordinals of a model

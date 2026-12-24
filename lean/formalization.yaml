@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "Erdős 1176 and the simultaneous chromatic number"
+  description: >-
+    Assuming syntactic consistency of first-order ZFC, ZFC with GCH is separately
+    consistent with each answer to the simultaneous edge-colouring question at
+    aleph one. Neither ZFC nor ZFC with GCH derives either answer. A separate
+    theorem relates the first-order sentence interpreted in Lean's ZFSet to the
+    graph statement adapted from Formal Conjectures.
+  authors: ["Juan Rusakiewicz Serna"]
+  responsible_maintainers: ["Juan Rusakiewicz Serna"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: ["03E35", "05C15"]
+sources:
+  - title: "A set forcing for the failure of simultaneous chromatic number at aleph one"
+    type: paper
+    authors: ["Juan Rusakiewicz Serna"]
+    id: "https://github.com/jrusakie/erdos-1176/blob/aebbeadb3e40f85d37f23c5462c4382b608ce089/1176.pdf"
+    relationship: formalizes
+    note: >-
+      Revision III-C3b documents the negative construction, the positive direction
+      and the earlier Lean development. The port retains the formal argument.
+      The ZFC, Q and GCH definitions are grouped in Erdos1176.Specification
+      to keep auxiliary proof names consistent across the two import graphs.
+      See section 8 for AI contributions. No priority claim is made.
+  - title: "Some remarks on the simultaneous chromatic number"
+    authors: ["A. Hajnal", "P. Komjáth"]
+    type: paper
+    id: "https://kope.web.elte.hu/html/hajkosimult.pdf"
+    location: "Combinatorica 23 (2003), 89–104, Theorem 1, pp. 91–92"
+    relationship: adapts
+    note: "The positive direction specializes the argument to kappa equal to aleph zero. No endorsement is claimed."
+  - title: "Relative independence of the simultaneous chromatic number at aleph one"
+    authors: ["W. Howe", "G. Huffman", "J. Kohlmeyer", "L. Kruer"]
+    type: paper
+    id: "https://hexagonmath.org/pdf/2611.00585v1"
+    location: "Theorem 1.1"
+    relationship: background
+    note: "Their negative consistency result uses a Woodin cardinal. The construction here uses a different argument from consistency of ZFC alone."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/1176.lean"
+    relationship: adapts
+    note: "The Formal Conjectures Authors' graph statement is a proposition in this project. The semantic theorem compares it to a first-order sentence."
+  - id: "https://github.com/jrusakie/erdos-1176/tree/aebbeadb3e40f85d37f23c5462c4382b608ce089/lean"
+    relationship: builds-on
+    note: "This submission ports the earlier joint development to the Lean module system and adds an independent Comparator specification."
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/SetTheory/PartitionConsistency"
+    relationship: builds-on
+    note: "First-order metatheory and the forcing translation."
+  - id: "https://github.com/fireflySentinel-experiments/open-coloring-axiom/tree/2e48a94a6daaba1b42ff55c7404534fb3d89fa0c"
+    relationship: adapts
+    note: "Auxiliary forcing tools, not the simultaneous chromatic number result."
+status:
+  scope: >-
+    Three targets cover the interpretation of Q in ZFSet, both relative
+    consistency implications with GCH, and both nonderivability conclusions
+    over each base theory. Consistency means absence of a derivation of
+    contradiction in the specified calculus. The consistency of ZFC itself
+    is a hypothesis. This does not decide the graph proposition in Lean or
+    assert a semantic equivalence for arbitrary nonstandard models. The
+    auxiliary variations and historical checks in the paper are outside
+    the Comparator targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6", "OpenAI GPT-6", "OpenAI GPT-6.3-Astra"]
+      framework: "Claude and OpenAI Codex"
+      tool_setup: "AI-directed mathematical exploration, Lean 4, Mathlib, Lake, local scripts and GitHub Actions"
+      prompting_notes: "Develop and challenge both consistency arguments, check the exact sentences, and prepare a reproducible Lean submission."
+  notes: >-
+    Juan Rusakiewicz Serna initiated and directed the project and maintains the repository.
+    AI systems did substantial mathematical and implementation work. Claude Opus 5.6
+    produced the initial forcing construction, the positive formalization and further reviews.
+    GPT-6 revised the construction and exposition. GPT-6.3-Astra audited and extended the
+    formal development, integrated the two directions and prepared this port, Challenge,
+    Solution and submission materials. Section 8 of the included manuscript gives the
+    detailed history of the earlier development. No independent human validation is claimed.
+fidelity:
+  divergences: >-
+    The graph question is a proposition in a local namespace. The independence
+    theorems concern its explicit first-order encoding, with the separate
+    ZFSet interpretation theorem. The positive result is a specialization.
+    The negative proof avoids the large-cardinal hypothesis of the cited preprint.
+review:
+  status: self-assessed
+  notes: >-
+    The earlier development underwent AI-assisted checks and kernel replay.
+    These are distinct from review of the current port. No peer review or
+    endorsement by the cited authors is claimed.
+alignment:
+  namespace: Erdos1176Registry
+  statements:
+    - source: "Formal Conjectures, Erdős 1176 and the draft's encoding of Q"
+      lean: Erdos1176Registry.faithful
+      module: Solution
+      status: proved
+      note: "The equivalence uses actual membership on ZFSet."
+    - source: "Draft III-C3b, joint result and Hajnal–Komjáth Theorem 1 at aleph zero"
+      lean: Erdos1176Registry.both
+      module: Solution
+      status: proved
+      note: "Two separate consistent extensions under one consistency hypothesis."
+    - source: "Draft III-C3b, independence conclusion"
+      lean: Erdos1176Registry.independence
+      module: Solution
+      status: proved
+      note: "Four nonderivability statements for the same Q and its negation."
+acknowledgements: "See NOTICE for the adapted Apache-2.0 code and the manuscript for the mathematical sources and AI contributions."

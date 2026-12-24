@@ -1,4 +1,9 @@
-import Puente.Funciones
+module
+
+public import Puente.Funciones
+
+@[expose] public section
+
 
 /-!
 # Internal well-orders

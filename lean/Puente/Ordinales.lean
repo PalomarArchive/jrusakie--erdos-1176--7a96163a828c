@@ -1,4 +1,9 @@
-import Puente.Clausula
+module
+
+public import Puente.Clausula
+
+@[expose] public section
+
 
 /-!
 # The ordinals of a model

@@ -1,4 +1,9 @@
-import Puente.GCH
+module
+
+public import Puente.GCH
+
+@[expose] public section
+
 
 /-!
 # Problem 1176 holds in a model, in terms of the types of the model

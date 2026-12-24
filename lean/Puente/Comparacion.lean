@@ -1,4 +1,9 @@
-import Puente.Hartogs
+module
+
+public import Puente.Hartogs
+
+@[expose] public section
+
 
 /-!
 # Comparison with a well-order, and squares of infinite sets, internally

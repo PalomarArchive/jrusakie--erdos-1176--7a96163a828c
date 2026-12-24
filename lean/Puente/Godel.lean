@@ -1,5 +1,10 @@
-import Puente.EtapaL
-import Puente.GCH
+module
+
+public import Puente.EtapaL
+public import Puente.GCH
+
+@[expose] public section
+
 
 set_option linter.style.haveILetI false
 

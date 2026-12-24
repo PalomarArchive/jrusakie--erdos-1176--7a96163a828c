@@ -1,4 +1,9 @@
-import Puente.Conjuntos
+module
+
+public import Puente.Conjuntos
+
+@[expose] public section
+
 
 /-!
 # Internal functions, natural numbers, membership induction, collection and choice

@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Sentence
+module
+
+public import Erdos1176.Proof.Sentence
+
+@[expose] public section
+
 
 /-!
 # Reading the sentence in `ZFSet` (module G, part 1)

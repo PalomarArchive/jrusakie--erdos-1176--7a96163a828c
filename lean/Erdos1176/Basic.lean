@@ -1,4 +1,9 @@
-import Erdos1176.Statement
+module
+
+public import Erdos1176.Statement
+
+@[expose] public section
+
 
 /-!
 # Countably chromatic sets and good edge colourings

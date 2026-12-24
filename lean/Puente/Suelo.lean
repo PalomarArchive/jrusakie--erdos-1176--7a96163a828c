@@ -1,5 +1,10 @@
-import Puente.NoQ
-import Puente.Comparacion
+module
+
+public import Puente.NoQ
+public import Puente.Comparacion
+
+@[expose] public section
+
 
 /-!
 # The small types of the ground model, seen in the generic extension

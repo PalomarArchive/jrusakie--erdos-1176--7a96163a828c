@@ -1,5 +1,10 @@
-import Positiva.Cohen
-import Puente.Conservacion
+module
+
+public import Positiva.Cohen
+public import Puente.Conservacion
+
+@[expose] public section
+
 
 /-!
 # The enumeration of the initial segments of `ω₁`, and a greedy colouring

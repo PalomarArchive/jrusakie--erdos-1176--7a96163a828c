@@ -1,4 +1,9 @@
-import Puente.Sucesor
+module
+
+public import Puente.Sucesor
+
+@[expose] public section
+
 
 /-!
 # Step 0, the limit step and the iteration theorem, internally

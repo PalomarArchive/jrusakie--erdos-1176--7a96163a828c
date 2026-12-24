@@ -1,5 +1,10 @@
-import Puente.Crudo
-import Erdos1176.Proof.Sentence
+module
+
+public import Puente.Crudo
+public import Erdos1176.Proof.Sentence
+
+@[expose] public section
+
 
 /-!
 # Reading the formulas of set theory in an arbitrary structure

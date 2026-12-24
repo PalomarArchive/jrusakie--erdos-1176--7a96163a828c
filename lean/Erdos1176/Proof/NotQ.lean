@@ -1,7 +1,12 @@
-import Erdos1176.Proof.Choice
-import Erdos1176.Proof.Omega1
-import Erdos1176.Proof.Closed
-import Erdos1176.Proof.Coord
+module
+
+public import Erdos1176.Proof.Choice
+public import Erdos1176.Proof.Omega1
+public import Erdos1176.Proof.Closed
+public import Erdos1176.Proof.Coord
+
+@[expose] public section
+
 
 /-!
 # The generic graph refutes the statement of Problem 1176 (module F2, part 2)

@@ -1,4 +1,9 @@
-import Puente.Jerarquia
+module
+
+public import Puente.Jerarquia
+
+@[expose] public section
+
 
 /-!
 # Set operations in the constructible structure

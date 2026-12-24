@@ -1,4 +1,9 @@
-import Erdos1176
+module
+
+public import Erdos1176
+
+@[expose] public section
+
 
 #check Erdos1176.Main.faithful
 #check Erdos1176.Main.small_forcing

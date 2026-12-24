@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Fusion
+module
+
+public import Erdos1176.Proof.Fusion
+
+@[expose] public section
+
 
 /-!
 # The closed families and the preserved property `Good`

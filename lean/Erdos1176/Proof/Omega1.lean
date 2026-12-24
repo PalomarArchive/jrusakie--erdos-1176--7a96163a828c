@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Basics
+module
+
+public import Erdos1176.Proof.Basics
+
+@[expose] public section
+
 
 /-!
 # `ω₁` and graphs in the extension (module F2, part 1)

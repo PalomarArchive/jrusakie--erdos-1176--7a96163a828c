@@ -1,4 +1,9 @@
-import Puente.Traduccion
+module
+
+public import Puente.Traduccion
+
+@[expose] public section
+
 
 /-!
 # Reading Problem 1176 in an arbitrary model of ZFC

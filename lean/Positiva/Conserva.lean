@@ -1,5 +1,10 @@
-import Positiva.Cohen
-import Puente.GCH
+module
+
+public import Positiva.Cohen
+public import Puente.GCH
+
+@[expose] public section
+
 
 /-!
 # GCH and the first uncountable cardinal after a countable forcing

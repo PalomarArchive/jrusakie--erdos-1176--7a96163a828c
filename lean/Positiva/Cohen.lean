@@ -1,4 +1,9 @@
-import Puente.Conservacion
+module
+
+public import Puente.Conservacion
+
+@[expose] public section
+
 
 /-!
 # The order of the finite sequences of natural numbers of a model

@@ -1,5 +1,10 @@
-import Interfaz
-import Positiva.Final
+module
+
+public import Interfaz
+public import Positiva.Final
+
+@[expose] public section
+
 
 /- Audit by OpenAI Codex. The common theory and both signs are
    specified here independently of the bundled theorem in Positiva.Final. -/

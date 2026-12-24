@@ -1,4 +1,9 @@
-import Puente.Condensacion
+module
+
+public import Puente.Condensacion
+
+@[expose] public section
+
 
 /-!
 # Models in which every set is constructible satisfy GCH

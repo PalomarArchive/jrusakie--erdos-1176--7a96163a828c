@@ -1,5 +1,10 @@
-import Puente.Jerarquia
-import Puente.Conservacion
+module
+
+public import Puente.Jerarquia
+public import Puente.Conservacion
+
+@[expose] public section
+
 
 /-!
 # Skolem hulls and collapses in a well-order of the model

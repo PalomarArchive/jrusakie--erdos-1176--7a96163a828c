@@ -1,4 +1,9 @@
-import Puente.Numeros
+module
+
+public import Puente.Numeros
+
+@[expose] public section
+
 
 /-!
 # Internal injections and a Hartogs-type well-order

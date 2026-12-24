@@ -1,4 +1,9 @@
-import Puente.Final
+module
+
+public import Puente.Final
+
+@[expose] public section
+
 
 /-!
 # The generalized continuum hypothesis, and the relative consistency over ZFC + GCH
@@ -12,17 +17,7 @@ namespace Puente
 open OAI.PartitionConsistency OAI.PartitionConsistency.Formula OAI.PartitionConsistency.SetLanguage
 open OAI.PartitionConsistency.ForcingQuotient Erdos1176.Sent
 
-/-! ## The sentence -/
-
-/-- `p` is the power set of `x`. -/
-def isPow {n : ℕ} (p x : Fin n) : Formula n :=
-  rename ![p, x] (.all (((Formula.mem 2 0).imp (subset 2 1)).conj ((subset 2 1).imp (.mem 2 0))) : Formula 2)
-
-/-- **GCH**: if `x` is infinite and `x ≲ y ≲ 𝒫(x)`, then `y ≲ x` or `𝒫(x) ≲ y`, where `≲` is the existence of an
-injection. Variables: `0 = ω`, `1 = x`, `2 = 𝒫(x)`, `3 = y`. -/
-def GCH : Sentence :=
-  .all ((isOmega 0).imp (.all ((injects 0 1).imp (.all ((isPow 2 1).imp (.all ((injects 1 3).imp ((injects 3 2).imp
-    ((injects 3 1).disj (injects 2 3))))))))))
+/-! ## Reading the sentence from Erdos1176.Specification -/
 
 section
 variable {N : Type} [SetModel N]

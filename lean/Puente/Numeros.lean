@@ -1,4 +1,9 @@
-import Puente.Nombres
+module
+
+public import Puente.Nombres
+
+@[expose] public section
+
 
 /-!
 # Internal countable and finite sets, dependent choice, countable hulls

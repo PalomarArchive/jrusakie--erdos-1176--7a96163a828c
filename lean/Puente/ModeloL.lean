@@ -1,5 +1,10 @@
-import Puente.Operaciones
-import Puente.Extension
+module
+
+public import Puente.Operaciones
+public import Puente.Extension
+
+@[expose] public section
+
 
 /-!
 # The constructible structure is a model of ZFC

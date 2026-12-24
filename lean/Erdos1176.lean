@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Main
+module
+
+public import Erdos1176.Proof.Main
+
+@[expose] public section
+
 
 /-!
 # An explicit set forcing for Erdős problem 1176

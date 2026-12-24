@@ -1,6 +1,12 @@
-import Mathlib
-import OAI.SetTheory.PartitionConsistency.Logic.Proofs
-import OAI.SetTheory.PartitionConsistency.Logic.SetLanguage
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+public import OAI.SetTheory.PartitionConsistency.Logic.Proofs
+public import OAI.SetTheory.PartitionConsistency.Logic.SetLanguage
+
+@[expose] public section
+
 
 namespace OAI
 

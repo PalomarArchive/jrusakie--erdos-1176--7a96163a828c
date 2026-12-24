@@ -1,16 +1,16 @@
 name = "erdos1176"
 version = "0.1.0"
-defaultTargets = ["Erdos1176", "Conjunta"]
+defaultTargets = ["Erdos1176", "Conjunta", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Pinned to the forcing library build with Lean and Mathlib v4.34.1.
+# Palomar port with Lean and Mathlib v4.36.0.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Erdos1176"
@@ -30,3 +30,9 @@ name = "Interfaz"
 
 [[lean_lib]]
 name = "Conjunta"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

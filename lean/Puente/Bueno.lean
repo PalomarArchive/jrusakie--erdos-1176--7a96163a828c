@@ -1,4 +1,9 @@
-import Puente.Fusion
+module
+
+public import Puente.Fusion
+
+@[expose] public section
+
 
 /-!
 # Density, closed families and the preserved property `Good`, internally

@@ -1,4 +1,9 @@
-import Puente.Lectura
+module
+
+public import Puente.Lectura
+
+@[expose] public section
+
 
 /-!
 # Internal types and definable maps

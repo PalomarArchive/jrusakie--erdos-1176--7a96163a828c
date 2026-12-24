@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Stage
+module
+
+public import Erdos1176.Proof.Stage
+
+@[expose] public section
+
 
 /-!
 # Cardinal estimates for the set-sized forcing

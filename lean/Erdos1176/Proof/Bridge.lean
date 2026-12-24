@@ -1,5 +1,10 @@
-import Erdos1176.Proof.Reading
-import Erdos1176.Basic
+module
+
+public import Erdos1176.Proof.Reading
+public import Erdos1176.Basic
+
+@[expose] public section
+
 
 /-!
 # The sentence `Q` says what `erdos_1176` says (module G, part 2)

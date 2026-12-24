@@ -1,4 +1,10 @@
-import Erdos1176.Proof.Names
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Erdos1176.Proof.Names
+
+@[expose] public section
+
 
 /-!
 # The axiom of choice in the extension (module F1)

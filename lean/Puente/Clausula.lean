@@ -1,4 +1,9 @@
-import Puente.Comparacion
+module
+
+public import Puente.Comparacion
+
+@[expose] public section
+
 
 /-!
 # The recursive clause of the constructible structure

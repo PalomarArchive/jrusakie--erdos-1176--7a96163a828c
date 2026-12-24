@@ -1,6 +1,12 @@
-import Mathlib
-import OAI.SetTheory.PartitionConsistency.Forcing.ForcingNames
-import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+public import OAI.SetTheory.PartitionConsistency.Forcing.ForcingNames
+public import OAI.SetTheory.PartitionConsistency.Logic.GroundModels
+
+@[expose] public section
+
 
 namespace OAI
 

@@ -1,4 +1,9 @@
-import Puente.Suelo
+module
+
+public import Puente.Suelo
+
+@[expose] public section
+
 
 /-!
 # The generalized continuum hypothesis is preserved

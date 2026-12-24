@@ -1,6 +1,11 @@
-import Puente.Cerrada
-import Puente.NoQ
-import Puente.Comparacion
+module
+
+public import Puente.Cerrada
+public import Puente.NoQ
+public import Puente.Comparacion
+
+@[expose] public section
+
 
 /-!
 # Every set of pairs is treated at some level, internally

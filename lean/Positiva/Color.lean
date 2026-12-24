@@ -1,5 +1,10 @@
-import Positiva.Combi
-import Positiva.Conserva
+module
+
+public import Positiva.Combi
+public import Positiva.Conserva
+
+@[expose] public section
+
 
 /-!
 # The edge colouring that a Cohen real adds

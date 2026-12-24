@@ -1,5 +1,10 @@
-import Erdos1176.Proof.NotQ
-import OAI.SetTheory.PartitionConsistency.Logic.Completeness
+module
+
+public import Erdos1176.Proof.NotQ
+public import OAI.SetTheory.PartitionConsistency.Logic.Completeness
+
+@[expose] public section
+
 
 /-!
 # Problem 1176 is not provable in ZFC

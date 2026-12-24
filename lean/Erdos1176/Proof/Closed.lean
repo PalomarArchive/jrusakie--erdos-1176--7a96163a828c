@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Steps
+module
+
+public import Erdos1176.Proof.Steps
+
+@[expose] public section
+
 
 /-!
 # Closed families and monochromatic edges

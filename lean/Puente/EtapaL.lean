@@ -1,5 +1,10 @@
-import Puente.ModeloL
-import Puente.Constructible
+module
+
+public import Puente.ModeloL
+public import Puente.Constructible
+
+@[expose] public section
+
 
 /-!
 # Every set of the constructible structure is constructible in its own sense

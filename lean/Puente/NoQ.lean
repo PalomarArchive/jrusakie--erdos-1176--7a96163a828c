@@ -1,5 +1,10 @@
-import Puente.LecturaQ
-import Puente.Numeros
+module
+
+public import Puente.LecturaQ
+public import Puente.Numeros
+
+@[expose] public section
+
 
 /-!
 # From the combinatorial core to the failure of Problem 1176 in the generic extension

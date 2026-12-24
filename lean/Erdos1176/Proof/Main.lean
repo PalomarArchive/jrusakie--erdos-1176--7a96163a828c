@@ -1,5 +1,10 @@
-import Erdos1176.Proof.Final
-import Erdos1176.Proof.Bridge
+module
+
+public import Erdos1176.Proof.Final
+public import Erdos1176.Proof.Bridge
+
+@[expose] public section
+
 
 /-!
 # Problem 1176 is not provable in ZFC: summary

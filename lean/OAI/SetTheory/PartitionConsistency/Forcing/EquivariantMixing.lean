@@ -1,5 +1,11 @@
-import Mathlib
-import OAI.SetTheory.PartitionConsistency.Forcing.SymmetricChoice
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Mathlib
+public import OAI.SetTheory.PartitionConsistency.Forcing.SymmetricChoice
+
+@[expose] public section
+
 
 namespace OAI
 

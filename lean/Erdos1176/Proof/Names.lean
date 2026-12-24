@@ -1,6 +1,12 @@
-import Erdos1176.Proof.Sentence
-import OAI.SetTheory.PartitionConsistency.Forcing.SymmetricChoice
-import OAI.SetTheory.PartitionConsistency.Forcing.EquivariantMixing
+module
+-- Modified for the Lean 4.36 module system. See NOTICE for upstream sources.
+
+public import Erdos1176.Proof.Sentence
+public import OAI.SetTheory.PartitionConsistency.Forcing.SymmetricChoice
+public import OAI.SetTheory.PartitionConsistency.Forcing.EquivariantMixing
+
+@[expose] public section
+
 
 /-!
 # The full forcing extension by an arbitrary poset, and the forcing of the basic formulas

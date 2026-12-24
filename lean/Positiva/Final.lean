@@ -1,6 +1,11 @@
-import Positiva.Color
-import Positiva.LecturaPos
-import Puente.Godel
+module
+
+public import Positiva.Color
+public import Positiva.LecturaPos
+public import Puente.Godel
+
+@[expose] public section
+
 
 /-!
 # The relative consistency of ZFC + GCH + Q, and both relative consistencies

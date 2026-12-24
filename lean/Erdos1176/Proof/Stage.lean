@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Flat
+module
+
+public import Erdos1176.Proof.Flat
+
+@[expose] public section
+
 
 /-!
 # A set of stages with many pairwise compatible conditions

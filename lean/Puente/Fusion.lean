@@ -1,4 +1,9 @@
-import Puente.Plano
+module
+
+public import Puente.Plano
+
+@[expose] public section
+
 
 /-!
 # The filler lemma (L2) and the diagonal fusion lemma (L3), internally

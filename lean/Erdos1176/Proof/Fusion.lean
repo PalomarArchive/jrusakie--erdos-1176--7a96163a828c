@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Flat
+module
+
+public import Erdos1176.Proof.Flat
+
+@[expose] public section
+
 
 /-!
 # the filler lemma (L2) and the diagonal fusion lemma (L3)

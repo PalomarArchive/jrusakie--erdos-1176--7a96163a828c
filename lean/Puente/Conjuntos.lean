@@ -1,4 +1,9 @@
-import Puente.Tipos
+module
+
+public import Puente.Tipos
+
+@[expose] public section
+
 
 /-!
 # Sets, internal functions and small types

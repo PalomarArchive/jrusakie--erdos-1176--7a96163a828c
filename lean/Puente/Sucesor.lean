@@ -1,4 +1,9 @@
-import Puente.Bueno
+module
+
+public import Puente.Bueno
+
+@[expose] public section
+
 
 /-!
 # The successor step, internally

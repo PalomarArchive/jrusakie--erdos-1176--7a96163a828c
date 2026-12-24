@@ -1,4 +1,9 @@
-import Puente.Orden
+module
+
+public import Puente.Orden
+
+@[expose] public section
+
 
 /-!
 # Names and atomic forcing over an arbitrary model

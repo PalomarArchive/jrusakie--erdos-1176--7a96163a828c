@@ -1,4 +1,9 @@
-import Erdos1176.Proof.Good
+module
+
+public import Erdos1176.Proof.Good
+
+@[expose] public section
+
 
 /-!
 # the successor step, i.e. the Main Lemma
