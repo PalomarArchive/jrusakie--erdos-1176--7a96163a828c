@@ -16,6 +16,9 @@ trap 'rm -rf "$work"' EXIT
 (cd "$work"; python3 "$checks/check_fc.py" "$checks/upstream"; cmp Independent.lean "$checks/Independent.lean")
 if [[ "$mode" == --sources ]]; then echo 'SOURCES OK'; exit 0; fi
 cd lean
+# Keep the pinned toolchain when the checks run outside the checkout.
+ELAN_TOOLCHAIN=$(cat lean-toolchain)
+export ELAN_TOOLCHAIN
 export PROJECT_LEAN="$PWD"
 lean --version | grep -F 'version 4.34.1,'
 lake build Erdos1176 Conjunta
