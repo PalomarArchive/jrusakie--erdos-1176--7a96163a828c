@@ -16,18 +16,27 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
 \fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
-\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft III-C3b\enspace$\cdot$\enspace December 2026}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft III-C3c\enspace$\cdot$\enspace December 2026}
 \fancyfoot[R]{\sffamily\color{accent}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0pt}
+\definecolor{titleink}{HTML}{123A50}
+\definecolor{contact}{HTML}{006957}
 \newcommand{\topmatter}[2]{%
 \thispagestyle{fancy}
-\begin{flushleft}
-{\sffamily\bfseries\Large\color{ink}#1\par}
-\vspace{8pt}
-{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
-\end{flushleft}
-\vspace{3pt}
+\begingroup
+\setlength{\parskip}{0pt}
+\raggedright
+{\rmfamily\bfseries\fontsize{23}{29}\selectfont\color{titleink}#1\par}
+\vspace{6pt}
+\noindent{\sffamily\bfseries\large\color{titleink}Juan Rusakiewicz Serna}%
+\hfill{\sffamily\small\hypersetup{urlcolor=contact}%
+\href{https://orcid.org/0009-0005-3830-8689}{ORCID\enspace 0009-0005-3830-8689}}\par
+\vspace{2pt}
+{\itshape Independent Researcher, Spain\par
+\hypersetup{urlcolor=contact}\href{mailto:juan@rusakiewicz.com}{juan@rusakiewicz.com}\par}
+\endgroup
+\vspace{7pt}
 \noindent\textbf{Abstract.} #2\par\medskip}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\ZFC}{\mathsf{ZFC}}
@@ -56,9 +65,11 @@
 \newcommand{\HH}{\mathcal H}
 \newcommand{\on}{\mathbf 1}
 \newcommand{\lad}{\operatorname{lad}}
-\hypersetup{pdftitle={A set forcing for the failure of simultaneous chromatic number at aleph one},pdfauthor={Juan Rusakiewicz Serna}}
+\hypersetup{pdftitle={A set forcing for the failure of simultaneous chromatic number at aleph one},pdfauthor={Juan Rusakiewicz Serna},
+  pdfsubject={Independent Researcher, Spain. Correspondence: juan@rusakiewicz.com. ORCID: 0009-0005-3830-8689},
+  pdfkeywords={Erdős problem 1176, simultaneous chromatic number, forcing, relative independence, Lean, III-C3c}}
 \begin{document}
-\topmatter{A set forcing for the failure of simultaneous\\[3pt] chromatic number at \(\aleph_1\)}{%
+\topmatter{A set forcing for the failure of\\ simultaneous chromatic number at \(\aleph_1\)}{%
 We give a countably closed set forcing that adds a graph on \(\omega_1\) of chromatic
 number \(\aleph_1\) for which every binary edge colouring admits a countable partition of
 the vertices into homogeneous sets. A reflection property at one ladder is preserved

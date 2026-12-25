@@ -6,6 +6,10 @@ authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan
     alias: jrusakie
-version: "III-C3b"
+    affiliation: "Independent Researcher, Spain"
+    email: "juan@rusakiewicz.com"
+    orcid: "https://orcid.org/0009-0005-3830-8689"
+version: "III-C3c"
+date-released: "2026-12-25"
 url: "https://github.com/jrusakie/erdos-1176"
 repository-code: "https://github.com/jrusakie/erdos-1176"

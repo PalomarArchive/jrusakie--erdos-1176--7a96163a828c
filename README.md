@@ -1,8 +1,15 @@
 # Erdős 1176 · Relative independence with GCH
 
+**Juan Rusakiewicz Serna** · *Independent Researcher, Spain*<br>
+[juan@rusakiewicz.com](mailto:juan@rusakiewicz.com) · [ORCID 0009-0005-3830-8689](https://orcid.org/0009-0005-3830-8689)
+
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-25-000081.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000081)
+
 This branch ports the [joint Lean development](https://github.com/jrusakie/erdos-1176/tree/aebbeadb3e40f85d37f23c5462c4382b608ce089)
 to Lean 4.36.0 and adds a standalone specification and three targets for Palomar.
-The [paper](1176.pdf) and [source](1176.tex) are the unchanged III-C3b draft.
+The [paper](1176.pdf) and [source](1176.tex) present revision III-C3c.
+This edition updates the author details and article metadata. The Lean files
+and verification configuration are identical to the [v1 sources](https://github.com/jrusakie/erdos-1176/tree/9d1155ba7234311733b1338f9c63381654b9f416).
 The technical supplement describes the earlier Lean 4.34.1 revision. Its
 [checks](https://github.com/jrusakie/erdos-1176/tree/aebbeadb3e40f85d37f23c5462c4382b608ce089/checks)
 and [verification script](https://github.com/jrusakie/erdos-1176/blob/aebbeadb3e40f85d37f23c5462c4382b608ce089/verify.sh)

@@ -7,8 +7,8 @@ project:
     aleph one. Neither ZFC nor ZFC with GCH derives either answer. A separate
     theorem relates the first-order sentence interpreted in Lean's ZFSet to the
     graph statement adapted from Formal Conjectures.
-  authors: ["Juan Rusakiewicz Serna"]
-  responsible_maintainers: ["Juan Rusakiewicz Serna"]
+  authors: [{name: "Juan Rusakiewicz Serna", orcid: "0009-0005-3830-8689"}]
+  responsible_maintainers: [{name: "Juan Rusakiewicz Serna", orcid: "0009-0005-3830-8689"}]
   license: Apache-2.0
 classification:
   arxiv: [math.LO, math.CO]
@@ -16,11 +16,11 @@ classification:
 sources:
   - title: "A set forcing for the failure of simultaneous chromatic number at aleph one"
     type: paper
-    authors: ["Juan Rusakiewicz Serna"]
-    id: "https://github.com/jrusakie/erdos-1176/blob/aebbeadb3e40f85d37f23c5462c4382b608ce089/1176.pdf"
+    authors: [{name: "Juan Rusakiewicz Serna", orcid: "0009-0005-3830-8689"}]
+    id: "https://github.com/jrusakie/erdos-1176/blob/b2f0c45ffa9ea683544ee1d1499414377af904cd/1176.pdf"
     relationship: formalizes
     note: >-
-      Revision III-C3b documents the negative construction, the positive direction
+      Revision III-C3c updates the author details of III-C3b. It documents the negative construction, the positive direction
       and the earlier Lean development. The port retains the formal argument.
       The ZFC, Q and GCH definitions are grouped in Erdos1176.Specification
       to keep auxiliary proof names consistent across the two import graphs.
@@ -100,12 +100,12 @@ alignment:
       module: Solution
       status: proved
       note: "The equivalence uses actual membership on ZFSet."
-    - source: "Draft III-C3b, joint result and Hajnal–Komjáth Theorem 1 at aleph zero"
+    - source: "Draft III-C3c, joint result and Hajnal–Komjáth Theorem 1 at aleph zero"
       lean: Erdos1176Registry.both
       module: Solution
       status: proved
       note: "Two separate consistent extensions under one consistency hypothesis."
-    - source: "Draft III-C3b, independence conclusion"
+    - source: "Draft III-C3c, independence conclusion"
       lean: Erdos1176Registry.independence
       module: Solution
       status: proved
